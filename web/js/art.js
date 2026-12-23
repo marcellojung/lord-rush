@@ -173,3 +173,27 @@ function drawCrate(c, o, l, z) {
   label(c, fmt(o.hp), x, y - h * .5, Math.min(k * .6, w / (fmt(o.hp).length * .62 + .4)), '#fff');
   if (o.rw) { const top = y - h - k * .25; if (o.rw === 'gun') drawGun(c, x, top - k * .4, k * .8); if (o.rw === 'cannon') drawCannon(c, x, top, k * .8, 0); if (o.rw === 'tank') drawTank(c, x, top, k * .62, 0); badge(c, WEAPONS[o.rw].name, x, top - k * { gun: 1.1, cannon: 1.35, tank: 1.6 }[o.rw], '#7a4bb0', Math.max(11, k * .42)); }
 }
+
+// ───────── 로고: 황금 곱하기 ─────────
+// 가운데가 (x, y) 이고 크기가 s 인 황금 ×. 두께를 가진 입체
+function drawMul(c, x, y, s, rot = -.1) {
+  const w = s * .17, a = s * .5, path = () => { c.beginPath(); [[-w, -a], [w, -a], [w, -w], [a, -w], [a, w], [w, w], [w, a], [-w, a], [-w, w], [-a, w], [-a, -w], [-w, -w]].forEach(([p, q], i) => i ? c.lineTo(p, q) : c.moveTo(p, q)); c.closePath(); };
+  const at = (dy, f) => { c.save(); c.translate(x, y + dy); c.rotate(.7854 + rot); path(); f(); c.restore(); }; c.lineJoin = 'round';
+  const ex = s * .11; for (let i = 6; i >= 0; i--) at(ex * i / 6, () => { c.strokeStyle = INK; c.lineWidth = s * .16; c.stroke(); });
+  for (let i = 8; i >= 1; i--) at(ex * i / 8, () => { c.fillStyle = c.strokeStyle = '#b8650c'; c.lineWidth = s * .05; c.stroke(); c.fill(); });
+  c.save(); c.translate(x, y); c.rotate(.7854 + rot); path(); c.restore(); const g = grad(c, 0, y - s * .5, 0, y + s * .5, ['#fff3a8', '#ffd23c', '#f79a1c']); c.fillStyle = c.strokeStyle = g; c.lineWidth = s * .05; c.stroke(); c.fill();
+  at(0, () => { c.strokeStyle = 'rgba(255,255,255,.75)'; c.lineWidth = s * .03; c.lineCap = 'round'; c.beginPath(); c.moveTo(-w * .55, -a * .88); c.lineTo(-w * .55, -w * .8); c.moveTo(-a * .88, -w * .5); c.lineTo(-w * 1.3, -w * .5); c.stroke(); });
+}
+// 가운데가 (x, y) 이고 폭이 w 인 '로드 × 러시' 로고. 높이는 폭의 0.42배
+function drawLogo(c, x, y, w) {
+  const u = w / 100; c.save(); c.translate(x, y); c.lineJoin = 'round'; c.textAlign = 'center'; c.textBaseline = 'middle';
+  poly(c, '#ff7a26', ...Array.from({ length: 36 }, (_, i) => { const a = i / 36 * 6.283, r = (i % 2 ? 13 : 20.5) * u; return [Math.cos(a) * r, -3 * u + Math.sin(a) * r * .95]; }).flat());
+  poly(c, '#ffc44a', ...Array.from({ length: 28 }, (_, i) => { const a = i / 28 * 6.283 + .1, r = (i % 2 ? 10 : 15.5) * u; return [Math.cos(a) * r, -3 * u + Math.sin(a) * r * .95]; }).flat());
+  const L = [['로', -38.5, 0, -.09], ['드', -20, -3, -.04], ['러', 20, -3, .04], ['시', 38.5, 0, .09]], size = 22 * u; c.font = `900 ${size}px ${FONT}`;
+  const each = f => L.forEach(([s, lx, ly, r]) => { c.save(); c.translate(lx * u, ly * u); c.rotate(r); f(s); c.restore(); });
+  const tx = (s, dy, lw, col) => { c.strokeStyle = c.fillStyle = col; c.lineWidth = lw; c.strokeText(s, 0, dy); c.fillText(s, 0, dy); };
+  each(s => { tx(s, 3.2 * u, 7.4 * u, INK); tx(s, 0, 7.4 * u, INK); }); each(s => { for (let i = 6; i >= 1; i--) tx(s, 2.6 * u * i / 6, 2.6 * u, '#1c56a8'); });
+  each(s => { tx(s, 0, 2.6 * u, '#4aa3f5'); const g = grad(c, 0, -size * .45, 0, size * .45, ['#ffffff', '#ffffff', '#cfe6ff']); tx(s, 0, 1 * u, g); });
+  drawMul(c, 0, -3.5 * u, 16.5 * u);
+  c.fillStyle = INK; rr(c, -17.5 * u, 11.6 * u, 35 * u, 7.6 * u, 2.6 * u); c.fill(); c.fillStyle = '#e2402f'; rr(c, -16.3 * u, 12.6 * u, 32.6 * u, 5.4 * u, 1.7 * u); c.fill(); c.fillStyle = '#fff'; c.font = `800 ${3.7 * u}px ${FONT}`; try { c.letterSpacing = .9 * u + 'px'; } catch (e) { /* 자간 없이 */ } c.fillText('LORD RUSH', .4 * u, 15.4 * u); c.restore();
+}

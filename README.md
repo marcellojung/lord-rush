@@ -1,8 +1,8 @@
-# 로드 러시 (Lord Rush)
+<h1 align="center"><img src="docs/logo.png" alt="로드 러시 (Lord Rush)" width="560"></h1>
 
 **대포 한 문으로 병사 한 명을 천만 대군으로 불려, 화면을 가득 메운 적과 맞서는 맥용 게임입니다.**
 
-모바일 게임 광고에서 자주 보던 "곱하기 문으로 병사를 불려 적의 바다를 쓸어버리는 장면"을 진짜로 플레이할 수 있게 만들었습니다. 게임 엔진도, 외부 라이브러리도, 이미지 파일도 쓰지 않았습니다. 병사와 보스 30명, 성벽, 불길까지 모두 코드로 그립니다.
+모바일 게임 광고에서 자주 보던 "곱하기 문으로 병사를 불려 적의 바다를 쓸어버리는 장면"을 진짜로 플레이할 수 있게 만들었습니다. 게임 엔진도, 외부 라이브러리도, 그림 파일도 쓰지 않았습니다. 병사와 보스 30명, 성벽, 불길, 로고까지 모두 코드로 그립니다.
 
 > *A crowd-multiplying cannon defense game for macOS: 30 stages, thousands of soldiers on screen, written in plain JavaScript and Canvas with no dependencies and no image assets.*
 
@@ -121,4 +121,4 @@ open "로드 러시.app"
 | `web/js/main.js` | 입력, 화면 전환, HUD, 저장 |
 | `mac/` | 맥 앱 껍데기와 빌드 스크립트 |
 | `test/` | 난이도 측정 봇과 시뮬레이터 |
-| `design/` | 캐릭터 그림 파일 (SVG, PNG) |
+| `design/` | 캐릭터 그림 파일 (SVG, PNG), 로고와 앱 아이콘 원본(`logo.html`) |

@@ -1,0 +1,28 @@
+<!doctype html><meta charset="utf-8"><title>로드 러시 로고와 아이콘</title>
+<!-- logo.html?icon=1024 : 앱 아이콘, logo.html?logo=1200 : 로고. 투명 배경 PNG 로 저장해 mac/icon.png, docs/logo.png 로 씀 -->
+<style>html,body{margin:0;background:transparent;overflow:hidden}canvas{display:block}</style><canvas id="k"></canvas>
+<script src="../web/js/rules.js"></script><script src="../web/js/chars.js"></script><script src="../web/js/art.js"></script>
+<script>
+const q = new URLSearchParams(location.search), k = document.getElementById('k'), c = k.getContext('2d');
+// 뒤에서 본 대포: 포구가 위를 향함. 굵은 외곽선
+function bigCannon(c, x, y, s) {
+  const o = (f, col, lw = .07) => { c.beginPath(); f(); c.lineJoin = 'round'; c.strokeStyle = INK; c.lineWidth = s * lw; c.stroke(); c.fillStyle = col; c.fill(); }, r = (a, b, w, h, q) => c.roundRect(x + a * s, y + b * s, w * s, h * s, q * s), e = (a, b, w, h) => c.ellipse(x + a * s, y + b * s, w * s, h * s, 0, 0, 7);
+  o(() => r(-.62, .22, 1.24, .2, .08), '#8f5d34');
+  o(() => { c.moveTo(x - .3 * s, y + .5 * s); c.lineTo(x - .23 * s, y - .78 * s); c.lineTo(x + .23 * s, y - .78 * s); c.lineTo(x + .3 * s, y + .5 * s); c.quadraticCurveTo(x, y + .72 * s, x - .3 * s, y + .5 * s); c.closePath(); }, grad(c, x - .3 * s, 0, x + .3 * s, 0, ['#5d6a80', '#8b9ab2', '#3c4558', '#2a3040']));
+  o(() => r(-.31, .02, .62, .13, .05), '#f2b01e', .05); o(() => r(-.33, .42, .66, .14, .06), '#f2b01e', .05); o(() => r(-.34, -.95, .68, .24, .08), grad(c, x - .34 * s, 0, x + .34 * s, 0, ['#ffd96a', '#ffe9a0', '#e09416']));
+  o(() => e(0, .7, .12, .12), '#5d6a80', .06);
+  for (const d of [-1, 1]) { o(() => e(d * .66, .34, .2, .44), '#6b4322'); o(() => e(d * .7, .34, .12, .31), '#c98a4e', .04); c.strokeStyle = '#6b4322'; c.lineWidth = s * .05; for (const a of [0, .785, 1.571, 2.356]) { c.beginPath(); c.moveTo(x + d * .7 * s - Math.cos(a) * .11 * s, y + .34 * s - Math.sin(a) * .3 * s); c.lineTo(x + d * .7 * s + Math.cos(a) * .11 * s, y + .34 * s + Math.sin(a) * .3 * s); c.stroke(); } o(() => e(d * .7, .34, .05, .1), '#f2b01e', .04); }
+}
+if (q.has('logo')) { const w = +q.get('logo'); k.width = w; k.height = Math.round(w * .46); drawLogo(c, w / 2, k.height * .47, w * .94); }
+else {
+  const S = +q.get('icon') || 1024; k.width = k.height = S; c.scale(S / 1024, S / 1024);
+  c.save(); c.shadowColor = 'rgba(0,0,0,.35)'; c.shadowBlur = 24; c.shadowOffsetY = 12; c.fillStyle = '#1b3f86'; rr(c, 100, 100, 824, 824, 186); c.fill(); c.restore();
+  c.save(); rr(c, 100, 100, 824, 824, 186); c.clip(); const X = 512, Y = 390, g = c.createRadialGradient(X, Y, 40, X, Y, 640); g.addColorStop(0, '#5cc0ff'); g.addColorStop(.5, '#2473d8'); g.addColorStop(1, '#152f78'); c.fillStyle = g; c.fillRect(0, 0, 1024, 1024);
+  c.fillStyle = 'rgba(255,255,255,.13)'; for (let i = 0; i < 14; i++) { const a = i / 14 * 6.283 + .1; c.beginPath(); c.moveTo(X, Y); c.lineTo(X + Math.cos(a) * 900, Y + Math.sin(a) * 900); c.lineTo(X + Math.cos(a + .2) * 900, Y + Math.sin(a + .2) * 900); c.fill(); }
+  const burst = (n, a, b, col, h) => poly(c, col, ...Array.from({ length: n * 2 }, (_, i) => { const t = i / n * 3.1416 + h, r = i % 2 ? a : b; return [X + Math.cos(t) * r, Y - 10 + Math.sin(t) * r]; }).flat());
+  burst(13, 250, 365, '#ff6a26', 0); burst(12, 215, 300, '#ffb13c', .12); burst(11, 175, 240, '#fff0b0', .3);
+  c.fillStyle = '#e3cf9f'; c.fillRect(0, 850, 1024, 200); c.fillStyle = INK; c.fillRect(0, 842, 1024, 12);
+  bigCannon(c, X, 690, 262); drawMul(c, X, Y - 40, 350); c.restore();
+  c.strokeStyle = 'rgba(255,255,255,.25)'; c.lineWidth = 6; rr(c, 103, 103, 818, 818, 183); c.stroke();
+}
+</script>

@@ -27,3 +27,5 @@ h1{font-size:34px;font-weight:800;line-height:1.2}h2{font-size:24px;font-weight:
 #ult b{display:block;font-size:19px;font-weight:800}#ult small{font-size:15px;font-weight:700;color:#ffd9a0}
 #ult.on{background:radial-gradient(circle,#ffd63c,#f2571b 75%);cursor:pointer;animation:ult .7s infinite alternate}#ult.on b,#ult.on small{color:#3b1204}
 @keyframes ult{to{transform:scale(1.1);box-shadow:0 0 34px #ffb13c}}
+#logo{display:block;width:min(400px,86%);margin:-6px auto 2px}
+@media (max-height:720px){#logo{width:230px}}

@@ -16,8 +16,9 @@ const btn = (a, t, c = '') => `<button class="btn ${c}" data-a="${a}">${t}</butt
 function show(h) { ui.innerHTML = h; $('#pause').hidden = $('#ult').hidden = !!h || !run; const b = ui.querySelector('[data-f]') || ui.querySelector('.btn:last-child'); if (b) b.focus({ preventScroll: true }); }
 function home() {
   run = null; paused = false; demo = new Run(S.open);
-  show(`<div class="box"><h1>로드 러시</h1><p class="mut">대포로 병사를 쏘아 곱하기 문을 지나게 하고, 빨간 군대 뒤의 보스를 쓰러뜨리세요</p><div class="lv">${Array.from({ length: LEVELS }, (_, i) => { const L = i + 1, st = S.stars[L] || 0, now = L === S.open && !st; return `<button data-a="play:${L}" class="${now ? 'now' : BOSSES[i].king ? 'k' : ''}" ${L > S.open ? 'disabled' : ''} ${L === S.open ? 'data-f' : ''} aria-label="${L}스테이지">${L}<small>${now ? '도전' : st ? '★'.repeat(st) : ''}</small></button>`; }).join('')}</div>
+  show(`<div class="box"><canvas id="logo" width="880" height="376" role="img" aria-label="로드 러시"></canvas><p class="mut">대포로 병사를 쏘아 곱하기 문을 지나게 하고, 빨간 군대 뒤의 보스를 쓰러뜨리세요</p><div class="lv">${Array.from({ length: LEVELS }, (_, i) => { const L = i + 1, st = S.stars[L] || 0, now = L === S.open && !st; return `<button data-a="play:${L}" class="${now ? 'now' : BOSSES[i].king ? 'k' : ''}" ${L > S.open ? 'disabled' : ''} ${L === S.open ? 'data-f' : ''} aria-label="${L}스테이지">${L}<small>${now ? '도전' : st ? '★'.repeat(st) : ''}</small></button>`; }).join('')}</div>
   <div class="set"><span>속도</span><span class="seg">${[['slow', '느긋하게'], ['mid', '보통'], ['fast', '빠르게']].map(([k, n]) => `<button data-a="pace:${k}" class="${S.pace === k ? 'on' : ''}">${n}</button>`).join('')}</span><span class="seg"><button data-a="mute" class="${S.mute ? '' : 'on'}">소리 ${S.mute ? '꺼짐' : '켜짐'}</button></span></div></div>`);
+  drawLogo($('#logo').getContext('2d'), 440, 176, 836);
 }
 const A = {
   play(L) { run = new Run(+L); demo = null; paused = false; ended = 0; show(''); Hook.sfx('horn'); },
