@@ -5,7 +5,9 @@ cd "$(dirname "$0")/.."
 APP="로드 러시.app"
 if command -v node >/dev/null; then for f in web/js/*.js; do node --check "$f"; done; fi
 rm -rf "$APP"; mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
-swiftc -O -swift-version 5 mac/main.swift -o "$APP/Contents/MacOS/LordRush"
+# 애플 실리콘과 인텔 맥 모두, macOS 13 부터
+TMP=$(mktemp -d); for a in arm64 x86_64; do swiftc -O -swift-version 5 -target $a-apple-macos13.0 mac/main.swift -o "$TMP/$a" & done; wait
+lipo -create "$TMP/arm64" "$TMP/x86_64" -o "$APP/Contents/MacOS/LordRush"
 cp -R web "$APP/Contents/Resources/web"
 if [[ -f mac/icon.png ]]; then
   SET=$(mktemp -d)/icon.iconset; mkdir -p "$SET"
@@ -22,7 +24,7 @@ cat > "$APP/Contents/Info.plist" <<'P'
 <key>CFBundleName</key><string>로드 러시</string><key>CFBundleDisplayName</key><string>로드 러시</string>
 <key>CFBundleIdentifier</key><string>local.game.lordrush</string><key>CFBundleExecutable</key><string>LordRush</string>
 <key>CFBundleIconFile</key><string>icon</string><key>CFBundlePackageType</key><string>APPL</string>
-<key>CFBundleShortVersionString</key><string>1.0</string><key>CFBundleVersion</key><string>1</string>
+<key>CFBundleShortVersionString</key><string>1.1.0</string><key>CFBundleVersion</key><string>2</string>
 <key>LSMinimumSystemVersion</key><string>13.0</string><key>NSHighResolutionCapable</key><true/>
 <key>LSApplicationCategoryType</key><string>public.app-category.strategy-games</string>
 </dict></plist>

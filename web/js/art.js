@@ -101,6 +101,7 @@ function drawRun(c, r, W, H) {
   if (CAM.W !== W || CAM.H !== H) { camera(W, H); BG = null; }
   const sh = r.shake * 10; c.save(); if (sh) c.translate(rnd(-sh, sh), rnd(-sh, sh));   // 큰 충돌, 내려치기, 격파 때 화면 흔들림
   const bg = background(r, W, H); c.drawImage(bg.cv, 0, 0, W, H); if (r.over !== 'win') c.drawImage(bg.crowd, 0, 0, W, H);
+  if (r.gauge >= 1 && !r.over) { c.globalAlpha = .2 + Math.sin(r.t * 6) * .06; c.fillStyle = '#ff7a26'; beam(c, r.x, CANNON_Z + .8, TOP, BEAM, 0, 0); c.fill(); c.globalAlpha = 1; }   // 불벼락이 나갈 자리 미리 보기
   const th = theme(r.level), B = r.boss, items = [], put = (z, f) => items.push([z, f]);
   const vis = W / 2 / P(0, ZT + 5)[2];   // 화면에 보이는 전장 반폭
   // 길 벽과 엇갈린 턱: 조금씩 잘라 앞뒤 순서대로
@@ -125,7 +126,6 @@ function drawRun(c, r, W, H) {
   // 광장 앞 난간: 길 입구만 열려 있음
   put(Z0 - .02, () => { const X = vis + 6, cuts = [-X, ...r.lanesAt(0, Z0).flatMap(([l, q]) => [l - .15, q + .15]), X]; for (let i = 0; i < cuts.length; i += 2) { const a = cuts[i], b = cuts[i + 1]; if (b - a < .1) continue; face(c, a, Z0 - .15, b, Z0 - .15, 0, .45, th.wallD); quad(c, a, b, Z0 - .15, Z0 + .2, th.wall, .45); } });
   for (const row of r.rows) for (const l of row.lanes) { const s = r.rows.indexOf(row), A = r.span(s, l.i, row.z - .2, true), Z = r.span(s, l.i, row.z + .2, true); put(row.z - .01, () => drawGate(c, l, row.z, clamp((Z[0] + Z[1] - A[0] - A[1]) / .8, -.4, .4))); if (l.crate && l.crate.hp > 0) put(row.z - .7, () => drawCrate(c, l.crate, l, row.z - .7)); }
-  if (B.zone && !r.over) put(99, () => { const q = B.zone, k = clamp(1 - q.t / q.t0, 0, 1), [x, y, s] = P(q.x, q.z), ry = (P(q.x, q.z - q.r * .8)[1] - P(q.x, q.z + q.r * .8)[1]) / 2; c.fillStyle = 'rgba(60,20,110,.3)'; ell(c, x, y, q.r * s, ry); c.fill(); c.fillStyle = 'rgba(60,20,110,.5)'; ell(c, x, y, q.r * s * k, ry * k); c.fill(); c.strokeStyle = '#ffe27a'; c.lineWidth = 3; ell(c, x, y, q.r * s, ry); c.stroke(); });
   if (B.hp > 0) put(B.z, () => { const [x, y, k] = P(B.x, B.z); drawGiant(c, x, y, k * .98, r.t, B); });
   put(CANNON_Z, () => { const tw = r.gear.cannon ? [-.36, .36] : [0]; for (const d of tw) { const [x, y, k] = P(r.x + d, CANNON_Z); drawCannon(c, x, y, k * (tw.length > 1 ? 1.05 : 1.25), r.t, r.kick); } });
   items.sort((a, b) => b[0] - a[0]);
@@ -134,9 +134,10 @@ function drawRun(c, r, W, H) {
     while (j < items.length && items[j][0] >= u.z) items[j++][1]();
     let hop = 0; if (u.in && u.sec >= 0) { const l = r.rows[u.sec].lanes[u.j]; if (l.crate && l.crate.hp > 0) hop = clamp(1.6 - Math.abs(u.z - l.z + .7) * 1.6, 0, 1) * .95; }   // 적은 아래쪽 상자를 넘어옴
     const [x, y, k] = P(u.x, u.z, hop); if (x < -20 || x > W + 20) continue; if (u.big) { drawTank(c, x, y, k * .42, r.t); continue; }
-    const sz = unitPx(k); c.drawImage(mini(u.foe ? 'foe' : kb, (ft + u.s) & 1, sz), x - sz / 2, y - sz * .915, sz, sz);
+    const sz = unitPx(u.raid ? k * 1.4 : k); c.drawImage(mini(u.foe ? 'foe' : kb, (ft + u.s) & 1, sz), x - sz / 2, y - sz * .915, sz, sz);
   }
   while (j < items.length) items[j++][1]();
+  if (B.zone && !r.over) { const q = B.zone, k = clamp(1 - q.t / q.t0, 0, 1), [x, y, s] = P(q.x, q.z), ry = (P(q.x, q.z - q.r * .8)[1] - P(q.x, q.z + q.r * .8)[1]) / 2; c.fillStyle = 'rgba(200,30,20,.28)'; ell(c, x, y, q.r * s, ry); c.fill(); c.fillStyle = 'rgba(200,30,20,.42)'; ell(c, x, y, q.r * s * k, ry * k); c.fill(); c.strokeStyle = '#ffe27a'; c.lineWidth = 3; ell(c, x, y, q.r * s, ry); c.stroke(); }   // 보스가 내려칠 자리: 병사들 위에 보이게
   if (r.ult) drawBlaze(c, r, W);
   // 예고: 돌격이 시작되는 쪽에서 노리는 입구까지 깜빡이는 화살표
   for (const w of r.warn) if (!w.done && Math.sin(r.t * 14) > -.3) {
@@ -149,13 +150,14 @@ function drawRun(c, r, W, H) {
   // 적이 가까이 내려올수록 화면 아래가 붉어짐
   const dg = Math.max(r.hurt, r.over ? 0 : clamp((r.near - .55) / .45, 0, 1) * (.45 + Math.sin(r.t * 9) * .12)); if (dg > 0) { const g = c.createLinearGradient(0, H * .62, 0, H); g.addColorStop(0, 'rgba(210,30,20,0)'); g.addColorStop(1, `rgba(210,30,20,${dg})`); c.fillStyle = g; c.fillRect(0, H * .62, W, H * .38); }
 }
-// 불벼락: 떨어지는 불덩이와 화면 폭 전체를 쓸고 가는 불길
+// 불벼락이 지나갈 줄 (z0 ~ z1, 반폭 hw). 가장자리는 불꽃처럼 일렁임
+function beam(c, x, z0, z1, hw, wob, t) { const L = [], R = [], n = 16; for (let i = 0; i <= n; i++) { const z = z0 + (z1 - z0) * i / n, f = i === n ? 0 : 1 + wob * Math.sin(i * 2.3 + t * 21), a = P(x - hw * f, z), b = P(x + hw * (i === n ? 0 : 1 + wob * Math.sin(i * 1.9 - t * 19)), z); L.push(a[0], a[1]); R.unshift(b[0], b[1]); } c.beginPath(); for (let i = 0; i < L.length; i += 2) i ? c.lineTo(L[i], L[i + 1]) : c.moveTo(L[0], L[1]); for (let i = 0; i < R.length; i += 2) c.lineTo(R[i], R[i + 1]); c.closePath(); }
+// 불벼락: 대포 앞으로 뻗는 불기둥과 떨어지는 불덩이
 function drawBlaze(c, r, W) {
-  const q = r.ult, y = P(0, q.z)[1], k = P(0, q.z)[2], fade = clamp((2 - q.t) / .6, 0, 1), y2 = P(0, q.z - 5)[1]; c.save();
-  const g = c.createLinearGradient(0, y - k, 0, y2); g.addColorStop(0, 'rgba(255,240,170,0)'); g.addColorStop(.18, `rgba(255,214,90,${.9 * fade})`); g.addColorStop(.45, `rgba(255,120,30,${.65 * fade})`); g.addColorStop(1, 'rgba(200,40,10,0)'); c.fillStyle = g; c.fillRect(0, y - k, W, y2 - y + k);
-  for (const [h, col, n] of [[2.6, '#ff6a1f', 26], [1.8, '#ffb13c', 32], [1, '#fff0b0', 38]]) { c.globalAlpha = fade * .92; c.fillStyle = col; c.beginPath(); c.moveTo(-20, y + k * .5); for (let i = 0; i <= n; i++) { const x = i / n * W, f = .55 + .45 * Math.sin(i * 2.4 + q.t * 17 + h * 5); c.lineTo(x, y - k * h * f); c.lineTo(x + W / n / 2, y - k * .1); } c.lineTo(W + 20, y + k * .5); c.closePath(); c.fill(); }
+  const q = r.ult, fade = clamp((1.9 - q.t) / .5, 0, 1); c.save();
+  for (const [h, col, al] of [[1.12, '#ff5a1f', .55], [.86, '#ff8a2a', .75], [.56, '#ffc44a', .9], [.26, '#fff6cf', .95]]) { c.globalAlpha = al * fade; c.fillStyle = col; beam(c, q.x, CANNON_Z + .8, Math.max(CANNON_Z + 1, q.z), BEAM * h, .13, q.t); c.fill(); }
   for (const b of q.booms) { const [x, by, bk] = P(b.x, b.z), m = b.t / .55; if (m > 1) continue; if (m < .3) { const f = 1 - m / .3; c.globalAlpha = 1; poly(c, '#ffb13c', x - bk * .3, by - f * bk * 7, x + bk * .3, by - f * bk * 7, x + bk * 1.6, by - f * bk * 7 - bk * 5); c.fillStyle = '#fff0b0'; c.beginPath(); c.arc(x, by - f * bk * 7, bk * .42, 0, 7); c.fill(); } else { const e = (m - .3) / .7; c.globalAlpha = 1 - e; flash(c, x, by, bk * b.r * (.5 + e)); c.strokeStyle = '#fff0b0'; c.lineWidth = 3; ell(c, x, by, bk * b.r * (1 + e), bk * b.r * (1 + e) * .6); c.stroke(); } }
-  if (q.t < .18) { c.globalAlpha = 1 - q.t / .18; c.fillStyle = '#fff6cf'; c.fillRect(0, 0, W, CAM.H); } c.restore();
+  if (q.t < .18) { c.globalAlpha = .5 - q.t / .36; c.fillStyle = '#fff6cf'; c.fillRect(0, 0, W, CAM.H); } c.restore();
 }
 // 통로 위의 문 현판. 큰 곱하기는 노랑, 줄어드는 문은 빨강
 function drawGate(c, l, z, m = 0) {

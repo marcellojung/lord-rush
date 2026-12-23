@@ -23,6 +23,7 @@ function play(level, bot, cap = { blue: 550, red: 1000 }) {
   const r = new Run(level, cap); let next = 0;
   while (!r.over && r.t < 120) {
     if (r.t >= next) { next = r.t + lag * rnd(.7, 1.3); r.tx = H < 0 ? 0 : (Math.random() < wander ? r.paths[Math.floor(Math.random() * r.paths.length)].xm : aimAt(r, H, miss)) + rnd(-noise, noise); }
+    if (r.gauge >= 1 && H >= 0 && (r.near > .6 || Math.random() < .01)) r.fire();   // 적이 길 아래쪽까지 오면 불벼락
     r.step(1 / 30);
   }
   return r;
