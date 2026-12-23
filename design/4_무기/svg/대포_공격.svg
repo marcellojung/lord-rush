@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="480" viewBox="0 0 400 480">
+<path d="M350 420A150 48 0 0 1 50 420A150 48 0 0 1 350 420Z" transform="matrix(1 0 0 1 0 0)" fill="rgb(30,30,50)" fill-opacity="0.22"/>
+<path d="M182 196H218A16 16 0 0 1 234 212V350A16 16 0 0 1 218 366H182A16 16 0 0 1 166 350V212A16 16 0 0 1 182 196Z" transform="matrix(1 0 0 1 0 0)" fill="#2f3540"/>
+<path d="M176 202h18v150h-18Z" transform="matrix(1 0 0 1 0 0)" fill="#5d6675"/>
+<path d="M166 188H234A8 8 0 0 1 242 196V206A8 8 0 0 1 234 214H166A8 8 0 0 1 158 206V196A8 8 0 0 1 166 188Z" transform="matrix(1 0 0 1 0 0)" fill="#c99a35"/>
+<path d="M160 328h80v16h-80Z" transform="matrix(1 0 0 1 0 0)" fill="#c99a35"/>
+<path d="M126 320H274A10 10 0 0 1 284 330V350A10 10 0 0 1 274 360H126A10 10 0 0 1 116 350V330A10 10 0 0 1 126 320Z" transform="matrix(1 0 0 1 0 0)" fill="#7a4d2a"/>
+<path d="M174 330L226 330L218 428L182 428Z" transform="matrix(1 0 0 1 0 0)" fill="#8f5d34"/>
+<path d="M240 360A40 40 0 0 1 160 360A40 40 0 0 1 240 360Z" transform="matrix(1 0 0 1 0 0)" fill="#262b34"/>
+<path d="M132 354A28 72 0 0 1 76 354A28 72 0 0 1 132 354Z" transform="matrix(1 0 0 1 0 0)" fill="#4b2e18"/>
+<path d="M116 354A16 54 0 0 1 84 354A16 54 0 0 1 116 354Z" transform="matrix(1 0 0 1 0 0)" fill="#a9713c"/>
+<path d="M106 354A8 16 0 0 1 90 354A8 16 0 0 1 106 354Z" transform="matrix(1 0 0 1 0 0)" fill="#d7a83e"/>
+<path d="M324 354A28 72 0 0 1 268 354A28 72 0 0 1 324 354Z" transform="matrix(1 0 0 1 0 0)" fill="#4b2e18"/>
+<path d="M316 354A16 54 0 0 1 284 354A16 54 0 0 1 316 354Z" transform="matrix(1 0 0 1 0 0)" fill="#a9713c"/>
+<path d="M310 354A8 16 0 0 1 294 354A8 16 0 0 1 310 354Z" transform="matrix(1 0 0 1 0 0)" fill="#d7a83e"/>
+<path d="M284 130L234.92 144.47L259.4 189.4L214.47 164.92L200 214L185.53 164.92L140.6 189.4L165.08 144.47L116 130L165.08 115.53L140.6 70.6L185.53 95.08L200 46L214.47 95.08L259.4 70.6L234.92 115.54Z" transform="matrix(1 0 0 1 0 0)" fill="#ffb13c"/>
+<path d="M233.6 130A33.6 33.6 0 0 1 166.4 130A33.6 33.6 0 0 1 233.6 130Z" transform="matrix(1 0 0 1 0 0)" fill="#fff6cf"/>
+</svg>

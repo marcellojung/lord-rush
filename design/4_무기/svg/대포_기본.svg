@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="480" viewBox="0 0 400 480">
+<path d="M350 420A150 48 0 0 1 50 420A150 48 0 0 1 350 420Z" transform="matrix(1 0 0 1 0 0)" fill="rgb(30,30,50)" fill-opacity="0.22"/>
+<path d="M182 164H218A16 16 0 0 1 234 180V318A16 16 0 0 1 218 334H182A16 16 0 0 1 166 318V180A16 16 0 0 1 182 164Z" transform="matrix(1 0 0 1 0 0)" fill="#2f3540"/>
+<path d="M176 170h18v150h-18Z" transform="matrix(1 0 0 1 0 0)" fill="#5d6675"/>
+<path d="M166 156H234A8 8 0 0 1 242 164V174A8 8 0 0 1 234 182H166A8 8 0 0 1 158 174V164A8 8 0 0 1 166 156Z" transform="matrix(1 0 0 1 0 0)" fill="#c99a35"/>
+<path d="M160 296h80v16h-80Z" transform="matrix(1 0 0 1 0 0)" fill="#c99a35"/>
+<path d="M126 320H274A10 10 0 0 1 284 330V350A10 10 0 0 1 274 360H126A10 10 0 0 1 116 350V330A10 10 0 0 1 126 320Z" transform="matrix(1 0 0 1 0 0)" fill="#7a4d2a"/>
+<path d="M174 330L226 330L218 428L182 428Z" transform="matrix(1 0 0 1 0 0)" fill="#8f5d34"/>
+<path d="M240 328A40 40 0 0 1 160 328A40 40 0 0 1 240 328Z" transform="matrix(1 0 0 1 0 0)" fill="#262b34"/>
+<path d="M132 354A28 72 0 0 1 76 354A28 72 0 0 1 132 354Z" transform="matrix(1 0 0 1 0 0)" fill="#4b2e18"/>
+<path d="M116 354A16 54 0 0 1 84 354A16 54 0 0 1 116 354Z" transform="matrix(1 0 0 1 0 0)" fill="#a9713c"/>
+<path d="M106 354A8 16 0 0 1 90 354A8 16 0 0 1 106 354Z" transform="matrix(1 0 0 1 0 0)" fill="#d7a83e"/>
+<path d="M324 354A28 72 0 0 1 268 354A28 72 0 0 1 324 354Z" transform="matrix(1 0 0 1 0 0)" fill="#4b2e18"/>
+<path d="M316 354A16 54 0 0 1 284 354A16 54 0 0 1 316 354Z" transform="matrix(1 0 0 1 0 0)" fill="#a9713c"/>
+<path d="M310 354A8 16 0 0 1 294 354A8 16 0 0 1 310 354Z" transform="matrix(1 0 0 1 0 0)" fill="#d7a83e"/>
+</svg>

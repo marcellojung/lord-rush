@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96">
+<path d="M12 0A12 4 0 0 1 -12 0A12 4 0 0 1 12 0Z" transform="matrix(1.5 0 0 1.5 48 88)" fill="rgb(30,30,50)" fill-opacity="0.25"/>
+<path d="M-6 -6h5v6h-5Z" transform="matrix(1.5 0 0 1.5 48 88)" fill="#4a3423"/>
+<path d="M1 -9h5v9h-5Z" transform="matrix(1.5 0 0 1.5 48 88)" fill="#4a3423"/>
+<path d="M-4 -28H4A5 5 0 0 1 9 -23V-12A5 5 0 0 1 4 -7H-4A5 5 0 0 1 -9 -12V-23A5 5 0 0 1 -4 -28Z" transform="matrix(1.5 0 0 1.5 48 88)" fill="#c93f30"/>
+<path d="M-9 -14h18v4h-18Z" transform="matrix(1.5 0 0 1.5 48 88)" fill="#8e2519"/>
+<path d="M8 -34A8 8 0 0 1 -8 -34A8 8 0 0 1 8 -34Z" transform="matrix(1.5 0 0 1.5 48 88)" fill="#f0c49a"/>
+<path d="M-9 -35.99A9 9 0 1 1 9 -36" transform="matrix(1.5 0 0 1.5 48 88)" fill="#4a4048"/>
+<path d="M-9 -37h18v3h-18Z" transform="matrix(1.5 0 0 1.5 48 88)" fill="#4a4048"/>
+<path d="M-8 -40L-14 -47L-5 -43Z" transform="matrix(1.5 0 0 1.5 48 88)" fill="#e9dcc0"/>
+<path d="M8 -40L14 -47L5 -43Z" transform="matrix(1.5 0 0 1.5 48 88)" fill="#e9dcc0"/>
+<path d="M-4 -33h2.5v3h-2.5Z" transform="matrix(1.5 0 0 1.5 48 88)" fill="#241a1a"/>
+<path d="M2 -33h2.5v3h-2.5Z" transform="matrix(1.5 0 0 1.5 48 88)" fill="#241a1a"/>
+<path d="M-1 -17A7 7 0 0 1 -15 -17A7 7 0 0 1 -1 -17Z" transform="matrix(1.5 0 0 1.5 48 88)" fill="#7a4a2b"/>
+<path d="M-5 -17A3 3 0 0 1 -11 -17A3 3 0 0 1 -5 -17Z" transform="matrix(1.5 0 0 1.5 48 88)" fill="#d9c08a"/>
+</svg>

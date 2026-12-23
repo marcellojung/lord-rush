@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="480" viewBox="0 0 440 480">
+<path d="M102 0A102 30 0 0 1 -102 0A102 30 0 0 1 102 0Z" transform="matrix(1 0 0 1 200 450)" fill="rgb(30,30,50)" fill-opacity="0.25"/>
+<path d="M-16 -62Q-44 -30 -36 -6L10 -8L14 -62" transform="matrix(3 0 0 3 200 450)" fill="#5d2a7a"/>
+<path d="M-11 -24H-6A4 4 0 0 1 -2 -20V-4A4 4 0 0 1 -6 0H-11A4 4 0 0 1 -15 -4V-20A4 4 0 0 1 -11 -24Z" transform="matrix(3 0 0 3 200 450)" fill="rgb(77,59,25)"/>
+<path d="M7 -24H12A4 4 0 0 1 16 -20V-4A4 4 0 0 1 12 0H7A4 4 0 0 1 3 -4V-20A4 4 0 0 1 7 -24Z" transform="matrix(3 0 0 3 200 450)" fill="rgb(77,59,25)"/>
+<path d="M-13 -8H-4A4 4 0 0 1 0 -4V-4A4 4 0 0 1 -4 0H-13A4 4 0 0 1 -17 -4V-4A4 4 0 0 1 -13 -8Z" transform="matrix(3 0 0 3 200 450)" fill="#2a2430"/>
+<path d="M6 -8H15A4 4 0 0 1 19 -4V-4A4 4 0 0 1 15 0H6A4 4 0 0 1 2 -4V-4A4 4 0 0 1 6 -8Z" transform="matrix(3 0 0 3 200 450)" fill="#2a2430"/>
+<path d="M-10 -64H10A12 12 0 0 1 22 -52V-32A12 12 0 0 1 10 -20H-10A12 12 0 0 1 -22 -32V-52A12 12 0 0 1 -10 -64Z" transform="matrix(3 0 0 3 200 450)" fill="#8c6b2d"/>
+<path d="M-20 -34H20A2 2 0 0 1 22 -32V-28A2 2 0 0 1 20 -26H-20A2 2 0 0 1 -22 -28V-32A2 2 0 0 1 -20 -34Z" transform="matrix(3 0 0 3 200 450)" fill="rgb(84,64,27)"/>
+<path d="M-3 -36H3A2 2 0 0 1 5 -34V-26A2 2 0 0 1 3 -24H-3A2 2 0 0 1 -5 -26V-34A2 2 0 0 1 -3 -36Z" transform="matrix(3 0 0 3 200 450)" fill="#e2b84b"/>
+<path d="M-10 -64L10 -64L0 -44Z" transform="matrix(3 0 0 3 200 450)" fill="rgb(175,151,108)"/>
+<path d="M-12 -56A10 10 0 0 1 -32 -56A10 10 0 0 1 -12 -56Z" transform="matrix(3 0 0 3 200 450)" fill="rgb(161,134,83)"/>
+<path d="M-18 -38A7 7 0 0 1 -32 -38A7 7 0 0 1 -18 -38Z" transform="matrix(3 0 0 3 200 450)" fill="#f3c9a2"/>
+<path d="M24 -86A24 24 0 0 1 -24 -86A24 24 0 0 1 24 -86Z" transform="matrix(3 0 0 3 200 450)" fill="#f3c9a2"/>
+<path d="M25 -84A5 5 0 0 1 15 -84A5 5 0 0 1 25 -84Z" transform="matrix(3 0 0 3 200 450)" fill="rgb(224,185,149)"/>
+<path d="M-25.24 -86.4A25.5 25.5 0 0 1 25.07 -94.65Q14 -100 2 -98Q-14 -96 -22 -80" transform="matrix(3 0 0 3 200 450)" fill="#2b1d14"/>
+<path d="M9.4 -84A3.4 3.4 0 0 1 2.6 -84A3.4 3.4 0 0 1 9.4 -84Z" transform="matrix(3 0 0 3 200 450)" fill="#2a2430"/>
+<path d="M19.2 -84A3.2 3.2 0 0 1 12.8 -84A3.2 3.2 0 0 1 19.2 -84Z" transform="matrix(3 0 0 3 200 450)" fill="#2a2430"/>
+<path d="M8.2 -85.2A1.2 1.2 0 0 1 5.8 -85.2A1.2 1.2 0 0 1 8.2 -85.2Z" transform="matrix(3 0 0 3 200 450)" fill="#fff"/>
+<path d="M18.1 -85.2A1.1 1.1 0 0 1 15.9 -85.2A1.1 1.1 0 0 1 18.1 -85.2Z" transform="matrix(3 0 0 3 200 450)" fill="#fff"/>
+<path d="M1 -92L9 -90.5M14 -90.5L20 -92" transform="matrix(3 0 0 3 200 450)" fill="none" stroke="rgb(34,23,16)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="miter"/>
+<path d="M-14 -80Q-8 -58 10 -58Q22 -62 22 -78Q12 -73 2 -75" transform="matrix(3 0 0 3 200 450)" fill="#2b1d14"/>
+<path d="M8.5 -73H14.5A1.5 1.5 0 0 1 16 -71.5V-71.5A1.5 1.5 0 0 1 14.5 -70H8.5A1.5 1.5 0 0 1 7 -71.5V-71.5A1.5 1.5 0 0 1 8.5 -73Z" transform="matrix(3 0 0 3 200 450)" fill="#8f3a30"/>
+<path d="M-27 -91.96A27 27 0 1 1 27 -92" transform="matrix(3 0 0 3 200 450)" fill="#c9a24a"/>
+<path d="M-25 -97H25A3 3 0 0 1 28 -94V-94A3 3 0 0 1 25 -91H-25A3 3 0 0 1 -28 -94V-94A3 3 0 0 1 -25 -97Z" transform="matrix(3 0 0 3 200 450)" fill="#a27d2c"/>
+<path d="M-22 -107.96A22 22 0 1 1 22 -108L11 -108A11 11 0 1 0 -11 -107.98" transform="matrix(3 0 0 3 200 450)" fill="#c43a2c"/>
+<path d="M2 -6H3A7 7 0 0 1 10 1V9A7 7 0 0 1 3 16H2A7 7 0 0 1 -5 9V1A7 7 0 0 1 2 -6Z" transform="matrix(2.9067 -0.7422 0.7422 2.9067 260 288)" fill="rgb(154,125,70)"/>
+<path d="M6.5 0A6.5 6.5 0 0 1 -6.5 0A6.5 6.5 0 0 1 6.5 0Z" transform="matrix(2.9067 -0.7422 0.7422 2.9067 296.6137 334.3836)" fill="#f3c9a2"/>
+<path d="M0 -74H0A2 2 0 0 1 2 -72V34A2 2 0 0 1 0 36H0A2 2 0 0 1 -2 34V-72A2 2 0 0 1 0 -74Z" transform="matrix(2.9067 -0.7422 0.7422 2.9067 296.6137 334.3836)" fill="#6b4426"/>
+<path d="M-7 -72L7 -72L0 -96Z" transform="matrix(2.9067 -0.7422 0.7422 2.9067 296.6137 334.3836)" fill="#eef3f7"/>
+<path d="M-5 -74H5A1 1 0 0 1 6 -73V-71A1 1 0 0 1 5 -70H-5A1 1 0 0 1 -6 -71V-73A1 1 0 0 1 -5 -74Z" transform="matrix(2.9067 -0.7422 0.7422 2.9067 296.6137 334.3836)" fill="#c8452f"/>
+</svg>
