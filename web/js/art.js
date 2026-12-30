@@ -29,7 +29,7 @@ function aura(c, x, y, s, t, fx) {
 function drawGiant(c, x, y, s, t, o) {
   if (o.king) s *= .88; shadow(c, x, y, s * 1.7); if (o.fx) aura(c, x, y, s, t, o.fx);
   if (o.rage) { const a = .35 + Math.sin(t * 9) * .12, g = c.createRadialGradient(x, y - s * 2, s * .3, x, y - s * 2, s * 3.2); g.addColorStop(0, `rgba(255,60,30,${a})`); g.addColorStop(1, 'rgba(255,60,30,0)'); c.fillStyle = g; c.fillRect(x - s * 3.3, y - s * 5.3, s * 6.6, s * 6.6); } c.save(); c.translate(x, y); c.scale(s / 100, s / 100);
-  BOSS_ART[o.base || o.name](c, pen(c, 8, o.flash > 0 ? .12 : o.rage ? .05 : 0, o.pal && hueMap(o.pal)), Math.sin(t * 2.2) * 4, o.zone ? clamp(1 - o.zone.t / o.zone.t0, 0, 1) : 0); c.restore();
+  bossArt(c, o.base || o.name, o.flash > 0 ? .12 : o.rage ? .05 : 0, o.pal && hueMap(o.pal), Math.sin(t * 2.2) * 4, o.zone ? clamp(1 - o.zone.t / o.zone.t0, 0, 1) : 0); c.restore();
 }
 
 // 부대와 함께 다니는 무기: 뒤에서 본 모습, 발밑이 (x,y)
@@ -65,7 +65,7 @@ const face = (c, x1, z1, x2, z2, y1, y2, col) => { const a = P(x1, z1, y1), b = 
 const MINI = {};
 function mini(kind, f, size) {
   const id = kind + f + '_' + size; let v = MINI[id]; if (v) return v;
-  v = MINI[id] = document.createElement('canvas'); v.width = v.height = size * 2; const c = v.getContext('2d'); c.imageSmoothingQuality = 'high'; c.drawImage(sprite(kind, f), 0, 0, size * 2, size * 2); return v;
+  v = MINI[id] = document.createElement('canvas'); v.width = v.height = size * 2; const c = v.getContext('2d'); c.imageSmoothingQuality = 'high'; c.drawImage(sprite(kind, f, size < 40), 0, 0, size * 2, size * 2); return v;
 }
 
 // 바뀌지 않는 바닥(전장, 구덩이, 길, 광장)은 한 번만 그려 둠. 전장 밖 화면 끝까지는 뒤에서 기다리는 적으로 채움
@@ -102,7 +102,7 @@ const rndR = (R, a, b) => a + (b - a) * R(), unitPx = k => Math.max(6, Math.roun
 function drawRun(c, r, W, H) {
   if (CAM.W !== W || CAM.H !== H || CAM.ax !== r.AX) { camera(W, H, r.AX); BG = null; }
   const sh = r.shake * 10; c.save(); zoomTo(c, r, W, H); if (sh) c.translate(rnd(-sh, sh), rnd(-sh, sh));   // 큰 충돌, 내려치기, 격파 때 화면 흔들림
-  const bg = background(r, W, H); c.drawImage(bg.cv, 0, 0, W, H); if (r.over !== 'win') c.drawImage(bg.crowd, 0, 0, W, H);
+  const bg = background(r, W, H); c.drawImage(bg.cv, 0, 0, W, H); if (r.over !== 'win') { c.globalAlpha = clamp((r.t - 4) / 2.5, 0, 1); c.drawImage(bg.crowd, 0, 0, W, H); c.globalAlpha = 1; }
   if (r.gauge >= 1 && !r.over) { c.globalAlpha = .2 + Math.sin(r.t * 6) * .06; c.fillStyle = '#ff7a26'; beam(c, r.x, CANNON_Z + .8, TOP, BEAM, 0, 0); c.fill(); c.globalAlpha = 1; }   // 불벼락이 나갈 자리 미리 보기
   const th = theme(r.level), B = r.boss, items = [], put = (z, f) => items.push([z, f]);
   const vis = W / 2 / P(0, ZT + 5)[2];   // 화면에 보이는 전장 반폭
@@ -129,23 +129,21 @@ function drawRun(c, r, W, H) {
   put(Z0 - .02, () => { const X = vis + 6, cuts = [-X, -r.AX - PAD, -r.AX + PAD, ...r.lanesAt(0, Z0).flatMap(([l, q]) => [l - .15, q + .15]), r.AX - PAD, r.AX + PAD, X]; for (let i = 0; i < cuts.length; i += 2) { const a = cuts[i], b = cuts[i + 1]; if (b - a < .1) continue; face(c, a, Z0 - .15, b, Z0 - .15, 0, .45, th.wallD); quad(c, a, b, Z0 - .15, Z0 + .2, th.wall, .45); } });
   for (const row of r.rows) for (const l of row.lanes) { const s = r.rows.indexOf(row), A = r.span(s, l.i, row.z - .2, true), Z = r.span(s, l.i, row.z + .2, true); put(row.z - .01, () => drawGate(c, l, row.z, clamp((Z[0] + Z[1] - A[0] - A[1]) / .8, -.4, .4))); if (l.crate && l.crate.hp > 0) put(row.z - .7, () => drawCrate(c, l.crate, l, row.z - .7)); }
   const I = B.inv, away = I && I.ph !== 'warn';
-  if (B.hp > 0) put(away && I.sec >= 0 && I.ph === 'march' ? B.z - .5 : B.z, () => bossIn(c, r));
+  if (B.hp > 0 && B.on) put(away && I.sec >= 0 && I.ph === 'march' ? B.z - .5 : B.z, () => bossIn(c, r));
   if (I && I.ph !== 'fly') put(ZT + .02, () => invasionPath(c, r));
   r.depot.forEach((d, s) => { for (let i = Math.min(4, d.q.length) - 1; i >= 0; i--) { const z = SLOT[Math.min(3, i)] + (i ? 2.1 : 2.1) * d.slide; put(z, () => drawSlot(c, d, i, z, r)); } });
-  for (const k of ['bolt', 'frost', 'rocket']) if (r.arm[k]) put(ZT, () => { const [x, y, s] = P(r.post(k), ZT, 1.05); drawArm(c, k, x, y, s * 1.5, r.t, clamp(((r.acd[k] || 0) / ARMS[k].cd - .8) * 5, 0, 1)); });
-  put(CANNON_Z, () => { const n = r.barrels, tw = Array.from({ length: n }, (_, i) => (i - (n - 1) / 2) * (n > 2 ? .62 : .72)); for (const d of tw) { const [x, y, k] = P(r.x + d, CANNON_Z); drawCannon(c, x, y, k * (tw.length > 1 ? 1.05 : 1.25), r.t, r.kick); } });
+  put(CANNON_Z, () => { const n = r.barrels, tw = Array.from({ length: n }, (_, i) => (i - (n - 1) / 2) * (r.wp ? (n > 2 ? 1.15 : 1.6) : n > 2 ? .62 : .72)); for (const d of tw) { const [x, y, k] = P(r.x + d, CANNON_Z); if (r.wp) drawArm(c, r.wp, x, y, k * (tw.length > 2 ? 1.35 : tw.length > 1 ? 1.6 : 2), r.t, r.kick); else drawCannon(c, x, y, k * (tw.length > 1 ? 1.05 : 1.25), r.t, r.kick); } });
   items.sort((a, b) => b[0] - a[0]);
   const us = r.red.concat(r.blue).sort((a, b) => b.z - a.z), kb = r.gear.gun ? 'gun' : 'me', ft = r.t * 5; let j = 0;
   for (const u of us) {
     while (j < items.length && items[j][0] >= u.z) items[j++][1]();
     let hop = 0; if (u.in && u.sec >= 0) { const l = r.rows[u.sec].lanes[u.j]; if (l.crate && l.crate.hp > 0) hop = clamp(1.6 - Math.abs(u.z - l.z + .7) * 1.6, 0, 1) * .95; }   // 적은 아래쪽 상자를 넘어옴
     const [x, y, k] = P(u.x, u.z, hop); if (x < -20 || x > W + 20) continue; if (u.big) { if (u.k) drawArm(c, u.k, x, y, k * (u.k === 'ram' ? 1.5 : 1), r.t * 2 + u.s); else drawTank(c, x, y, k * .42, r.t); continue; }
-    const sz = unitPx(u.raid ? k * 1.4 : k); c.drawImage(mini(u.foe ? 'foe' : kb, (ft + u.s) & 1, sz), x - sz / 2, y - sz * .915, sz, sz);
+    const sz = unitPx(u.raid ? k * 1.4 : u.in ? k * 1.15 : k); c.drawImage(mini(u.foe ? 'foe' : kb, (ft + u.s) & 1, sz), x - sz / 2, y - sz * .915, sz, sz); if (u.ice > 0) { c.fillStyle = 'rgba(150,225,255,.55)'; rr(c, x - sz * .24, y - sz * .62, sz * .48, sz * .64, sz * .1); c.fill(); }
   }
   while (j < items.length) items[j++][1]();
   if (B.zone && !r.over) { const q = B.zone, k = clamp(1 - q.t / q.t0, 0, 1), [x, y, s] = P(q.x, q.z), ry = (P(q.x, q.z - q.r * .8)[1] - P(q.x, q.z + q.r * .8)[1]) / 2; c.fillStyle = 'rgba(200,30,20,.28)'; ell(c, x, y, q.r * s, ry); c.fill(); c.fillStyle = 'rgba(200,30,20,.42)'; ell(c, x, y, q.r * s * k, ry * k); c.fill(); c.strokeStyle = '#ffe27a'; c.lineWidth = 3; ell(c, x, y, q.r * s, ry); c.stroke(); }   // 보스가 내려칠 자리: 병사들 위에 보이게
   for (const d of r.depot) if (d.q.length) slotSign(c, d, r);
-  if (r.cold > 0) { c.globalAlpha = Math.min(1, r.cold) * .38; r.lanes.forEach((ls, s) => ls.forEach((o, j) => strip(c, r, s, j, SEC[s], SEC[s + 1], 0, 0, '#9fdcff', .1))); c.globalAlpha = 1; }
   if (r.ult) drawBlaze(c, r, W);
   airWar(c, r);
   // 예고: 돌격이 시작되는 쪽에서 노리는 입구까지 깜빡이는 화살표
@@ -178,13 +176,18 @@ function drawFx(c, f, r) {
   if (f.k === 'p' || f.k === 't') return false; const [x, y, k] = P(f.x, f.z, .2), m = clamp(f.t / .6, 0, 1);
   if (f.k === 'x') { c.globalAlpha = 1 - m; c.fillStyle = '#ff7a26'; ell(c, x, y, k * f.r * (.5 + m * .7), k * f.r * (.35 + m * .5)); c.fill(); flash(c, x, y - k * .3, k * f.r * (.6 + m * .3)); }
   if (f.k === 'r') { c.globalAlpha = 1 - m; c.strokeStyle = '#fff0c0'; c.lineWidth = k * .5 * (1 - m) + 1; ell(c, x, y, k * f.r * m, k * f.r * m * .5); c.stroke(); }
-  if (f.k === 'b') { const a = P(f.x0, ZT, 2), q = clamp(f.t / .12, 0, 1); c.globalAlpha = 1 - m; c.strokeStyle = '#fff0b0'; c.lineWidth = Math.max(3, k * .1); c.lineCap = 'round'; c.beginPath(); c.moveTo(mix2(a[0], x, q * .3), mix2(a[1], y, q * .3)); c.lineTo(mix2(a[0], x, q), mix2(a[1], y, q)); c.stroke(); }
+  if (f.k === 'i') { c.globalAlpha = 1 - m; c.fillStyle = '#bfeaff'; ell(c, x, y, k * f.r * (.5 + m * .7), k * f.r * (.35 + m * .5)); c.fill(); for (let i = 0; i < 8; i++) { const a = i * .785 + .3, d = k * f.r * (.3 + m * .8); poly(c, '#eafaff', x + Math.cos(a) * d - k * .1, y + Math.sin(a) * d * .6, x + Math.cos(a) * d + k * .1, y + Math.sin(a) * d * .6, x + Math.cos(a) * d * 1.15, y + Math.sin(a) * d * .7 - k * .7); } }
   if (f.k === 'w') { const q = ease(m), u = P(r.x, CANNON_Z, 0); c.globalAlpha = m > .8 ? (1 - m) * 5 : 1; drawArm(c, f.w, mix2(x, u[0], q), mix2(y, u[1], q) - Math.sin(q * Math.PI) * k * 3, k * mix2(1.9, .9, q), r.t); }
   c.globalAlpha = 1; return true;
 }
 // 하늘을 나는 것: 로켓과 화룡
 function airWar(c, r) {
-  for (const q of r.shells) { if (q.t < 0) continue; const m = q.t / .9, x0 = r.post('rocket'), at = m => P(mix2(x0, q.x, m), mix2(ZT, q.z, m), 1.5 + Math.sin(m * Math.PI) * 6 - m * 1.5), a = at(m), b = at(Math.max(0, m - .09)); c.strokeStyle = 'rgba(255,240,210,.75)'; c.lineWidth = a[2] * .22; c.lineCap = 'round'; c.beginPath(); c.moveTo(...at(Math.max(0, m - .22)).slice(0, 2)); c.lineTo(b[0], b[1]); c.stroke(); c.strokeStyle = '#e2503d'; c.lineWidth = a[2] * .26; c.beginPath(); c.moveTo(b[0], b[1]); c.lineTo(a[0], a[1]); c.stroke(); }
+  for (const q of r.shells) { if (q.t < 0) continue; const m = q.t / .9, at = m => P(mix2(q.x0, q.x, m), mix2(CANNON_Z, q.z, m), 1.2 + Math.sin(m * Math.PI) * 6 - m * 1.2), a = at(m), b = at(Math.max(0, m - .09)); c.strokeStyle = 'rgba(255,240,210,.75)'; c.lineWidth = a[2] * .22; c.lineCap = 'round'; c.beginPath(); c.moveTo(...at(Math.max(0, m - .22)).slice(0, 2)); c.lineTo(b[0], b[1]); c.stroke(); c.strokeStyle = '#e2503d'; c.lineWidth = a[2] * .26; c.beginPath(); c.moveTo(b[0], b[1]); c.lineTo(a[0], a[1]); c.stroke(); }
+  for (const q of r.shots) {
+    const [x, y, k0] = P(q.x, q.z, .7), k = k0 * 1.6;
+    if (q.k === 'bolt') { const [bx, by] = P(q.x, q.z - 2.2, .7); c.lineCap = 'round'; c.strokeStyle = 'rgba(255,240,180,.45)'; c.lineWidth = k * .34; c.beginPath(); c.moveTo(bx, by); c.lineTo(x, y); c.stroke(); c.strokeStyle = '#7a4d2a'; c.lineWidth = k * .13; c.stroke(); poly(c, '#eef3f8', x - k * .2, y, x + k * .2, y, x, y - k * .55); poly(c, '#e2503d', bx - k * .18, by + k * .2, bx, by - k * .1, bx + k * .18, by + k * .2); }
+    else { for (let i = 3; i > 0; i--) { const [bx, by] = P(q.x, q.z - i * .45, .7); c.fillStyle = `rgba(170,230,255,${.5 - i * .12})`; c.beginPath(); c.arc(bx, by, k * (.42 - i * .07), 0, 7); c.fill(); } poly(c, '#dff6ff', ...Array.from({ length: 12 }, (_, i) => { const a = i * .5236 + r.t * 6, d = k * (i % 2 ? .34 : .58); return [x + Math.cos(a) * d, y + Math.sin(a) * d]; }).flat()); c.fillStyle = '#7fd0f5'; c.beginPath(); c.arc(x, y, k * .27, 0, 7); c.fill(); }
+  }
   const d = r.drg; if (d) { const [x, y, k] = P(d.x, d.z, 4.5), g = P(d.x + .5, d.z); shadow(c, g[0], g[1], g[2] * 2.2); c.globalAlpha = .85; for (const [w, col] of [[1.1, '#ff5a1f'], [.7, '#ff9a2a'], [.32, '#fff0b0']]) { const j = Math.sin(r.t * 40) * .15; poly(c, col, x + k * 1.9, y - k * .5, g[0] + k * (w + j), g[1], g[0] - k * (w - j), g[1]); } c.globalAlpha = 1; dragonFly(c, x, y, k * 1.6, r.t); }
 }
 

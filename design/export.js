@@ -10,6 +10,7 @@ class Rec {
   translate(x, y) { this.mul(1, 0, 0, 1, x, y); } scale(x, y) { this.mul(x, 0, 0, y, 0, 0); } rotate(a) { this.mul(Math.cos(a), Math.sin(a), -Math.sin(a), Math.cos(a), 0, 0); }
   save() { this.st.push([this.m, this.fillStyle, this.strokeStyle, this.lineWidth, this.lineCap, this.globalAlpha, this.lineJoin, this.clipId]); } restore() { [this.m, this.fillStyle, this.strokeStyle, this.lineWidth, this.lineCap, this.globalAlpha, this.lineJoin, this.clipId] = this.st.pop(); }
   beginPath() { this.d = ''; } closePath() { this.d += 'Z'; } moveTo(x, y) { this.d += `M${f1(x)} ${f1(y)}`; } lineTo(x, y) { this.d += `${this.d ? 'L' : 'M'}${f1(x)} ${f1(y)}`; } quadraticCurveTo(a, b, x, y) { this.d += `Q${f1(a)} ${f1(b)} ${f1(x)} ${f1(y)}`; }
+  bezierCurveTo(a, b, e, f, x, y) { this.d += `C${f1(a)} ${f1(b)} ${f1(e)} ${f1(f)} ${f1(x)} ${f1(y)}`; } rect(x, y, w, h) { this.d += `M${f1(x)} ${f1(y)}h${f1(w)}v${f1(h)}h${f1(-w)}Z`; }
   arc(x, y, r, a, b, ccw) { this.ellipse(x, y, r, r, 0, a, b, ccw); }
   ellipse(x, y, rx, ry, _, a, b, ccw) {
     const T = Math.PI * 2, p = t => `${f1(x + rx * Math.cos(t))} ${f1(y + ry * Math.sin(t))}`, A = (t, big, sw) => `A${f1(rx)} ${f1(ry)} 0 ${big} ${sw} ${p(t)}`; this.d += `${this.d && !this.d.endsWith('Z') ? 'L' : 'M'}${p(a)}`;
@@ -27,9 +28,9 @@ class Rec {
 const load = (dir, files, names) => { const last = []; const ctx = vm.createContext({ window: {}, document: { createElement: () => ({ getContext: () => { const r = new Rec(); last.push(r); return r; } }) }, localStorage: {} }); vm.runInContext(files.map(f => fs.readFileSync(path.join(ROOT, dir, f), 'utf8')).join('\n').replace(/'use strict';/g, '') + `\nglobalThis.X={${names}};`, ctx); return { ...ctx.X, last }; };
 const all = [], item = (dir, name, w, h, draw) => { const r = new Rec(); draw(r); all.push({ dir, name, w, h, g: (r.sub || r).out.join('\n') }); };
 
-const N = load('web/js', ['rules.js', 'chars.js', 'art.js'], 'sprite,drawGiant,drawGun,drawCannon,drawTank,BOSSES');
-for (const [k, n] of [['me', '아군_병사'], ['gun', '아군_총병'], ['foe', '적_병사']]) for (const f of [0, 1]) item('1_병사', `${n}_걷기${f + 1}`, 160, 160, r => { N.sprite(k, f); r.sub = N.last.pop(); });
-N.BOSSES.forEach((b, i) => { for (const [p, z] of [['기본', null], ['공격', { t: .05, t0: 1 }]]) item('2_보스', `${String(i + 1).padStart(2, '0')}_${b.name.replace(/ /g, '')}_${p}`, 600, 660, r => N.drawGiant(r, 280, 600, 100, 0, { ...b, zone: z })); });
+const N = load('web/js', ['rules.js', 'chars.js', 'boss.js', 'art.js'], 'sprite,drawGiant,drawGun,drawCannon,drawTank,BOSSES');
+for (const [k, n] of [['me', '아군_병사'], ['gun', '아군_총병'], ['foe', '적_병사'], ['gmg', '아군_기관총병'], ['gshot', '아군_산탄총병'], ['grocket', '아군_로켓병'], ['gflame', '아군_화염병'], ['zom', '좀비'], ['zrun', '뛰는_좀비']]) for (const f of [0, 1]) item('1_병사', `${n}_걷기${f + 1}`, 320, 320, r => { N.sprite(k, f); r.sub = N.last.pop(); });
+N.BOSSES.forEach((b, i) => { for (const [p, z] of [['기본', null], ['공격', { t: .05, t0: 1 }]]) item('2_보스', `${String(i + 1).padStart(2, '0')}_${b.name.replace(/ /g, '')}_${p}`, 760, 840, r => N.drawGiant(r, 380, 780, 100, 0, { ...b, zone: z })); });
 item('4_무기', '총', 320, 320, r => N.drawGun(r, 160, 170, 130));
 for (const [p, k] of [['기본', 0], ['공격', 1]]) { item('4_무기', `대포_${p}`, 400, 480, r => N.drawCannon(r, 200, 420, 200, 0, k)); item('4_무기', `탱크_${p}`, 480, 560, r => N.drawTank(r, 240, 490, 160, 0, k)); }
 const O = load('backup-full/web/js', ['data.js', 'core.js', 'art.js'], 'drawHero,HEROES,FACTIONS');

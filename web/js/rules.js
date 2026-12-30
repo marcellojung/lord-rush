@@ -12,7 +12,7 @@ const FW = 24;                         // 전장 반폭 (화면 끝까지)
 const SEC = [2, 5.5, 9, 12.5];    // 길 구간 경계 (아래→위). 구간마다 문 한 줄. 아래는 대포가 있는 광장, 양옆은 구덩이
 const Z0 = SEC[0], ZT = SEC[3];        // 길이 시작하는 곳과 끝(입구). 입구 위는 전장
 const ROWS_Z = [4.95, 8.45, 11.95];    // 문 줄
-const TOP = 27, BOSS_Z = 18.8;       // 전장 위 끝, 보스 자리
+const TOP = 27, BOSS_Z = 17.6;       // 전장 위 끝, 보스 자리
 const CANNON_Z = .35;                  // 대포 자리. 적이 여기 닿으면 짐
 const SPEED = 3.4;                     // 아군 병사가 달리는 속도 (칸/초)
 const SHOT = 6;                        // 대포가 1초에 쏘는 병사 수
@@ -28,7 +28,7 @@ const MAPS = [
   ['굽이치는 세 갈래', [[ln(-3.4, -4.8), ln(0, .9), ln(3.4, 5)], [ln(-4.8, -3.3), ln(.9, 0), ln(5, 3.4)], [ln(-3.3, -6.2), ln(0, 0), ln(3.4, 6.2)]]],
   ['두 갈래 뱀길', [[ln(-4.2, -6.4, 3.2), ln(.9, 1.6, 3.2)], [ln(-6.4, -2.4, 3.2), ln(1.6, 5.4, 3.2)], [ln(-2.4, -6, 3.2), ln(5.4, 1.8, 3.2)]]],
   ['지그재그', [[ln(-3.3, -.5), ln(0, 2.8), ln(3.3, 6.1)], [ln(-.5, -6.1), ln(2.8, -2.8), ln(6.1, .5)], [ln(-6.1, -3.8), ln(-2.8, .4), ln(.5, 4.6)]]],
-  ['갈라지는 길', [[ln(0, 0, 3.6, 5.4)], [ln(-1.5, -4.4, 2.4, 5.2), ln(1.5, 4.4, 2.4, 5.2)], [ln(-5.75, -8, 2.5), ln(-3.05, -2.6, 2.5), ln(3.05, 2.6, 2.5), ln(5.75, 8, 2.5)]]],
+  ['갈라지는 길', [[ln(-2.2, -3.6, 2.8, 3.2), ln(2.2, 3.6, 2.8, 3.2)], [ln(-3.6, -4.4, 3.2, 5.2), ln(3.6, 4.4, 3.2, 5.2)], [ln(-5.75, -8, 2.5), ln(-3.05, -2.6, 2.5), ln(3.05, 2.6, 2.5), ln(5.75, 8, 2.5)]]],
   ['모였다 흩어지는 길', [[ln(-7, -3.6, 2.5, 2.1), ln(-2.4, -1.25, 2.5, 2.1), ln(2.4, 1.25, 2.5, 2.1), ln(7, 3.6, 2.5, 2.1)], [ln(-2.43, -4.6, 4.45, 3), ln(2.43, 4.6, 4.45, 3)], [ln(-5.4, -8, 2.4), ln(0, 0, 8, 3), ln(5.4, 8, 2.4)]]],
   ['다이아몬드', [[ln(-2, -4.2, 3, 5), ln(2, 4.2, 3, 5)], [ln(-5.5, -6.8, 2.4), ln(-2.9, -2.2, 2.4), ln(2.9, 2.2, 2.4), ln(5.5, 6.8, 2.4)], [ln(-6.8, -5.4, 2.4, 2.8), ln(0, 0, 6.8, 3), ln(6.8, 5.4, 2.4, 2.8)]]],
   ['비스듬한 길', [[ln(-6.2, -3.8), ln(-2.8, -.4), ln(.6, 3)], [ln(-3.8, -1.2), ln(-.4, 2.2), ln(3, 5.6)], [ln(-1.2, -5), ln(2.2, .4), ln(5.6, 6.4)]]],
@@ -63,18 +63,19 @@ const BOSSES = [
   ['독늪 거인 바실', '#5f8a4a', 'club', 0, '늪거인 무크', [95, 1.2, -.04], 'mist'], ['해골 늑대 스콜', '#d8d2c0', 'club', 0, '애꾸눈 바르그', [40, .25, .18], 'mist'], ['역병 망치 고르', '#7a9a52', 'hammer', 0, '쇠망치 도르간', [85, .8, -.06], 'mist'],
   ['독사 도끼 나가', '#3f9a8a', 'axe', 0, '모래 도끼 자하르', [140, 1.1, -.04], 'mist'], ['늪의 왕 바하무르', '#4f7a3a', 'hammer', 1, '성문 파괴자 크롬', [100, 1, -.08], 'mist'],
   ['그림자 검사 녹스', '#4a3f6a', 'sword', 0, '흑철 기사 바로크', [25, 1.3, -.05], 'abyss'], ['공허 주먹 보이드', '#6a3fa0', 'club', 0, '용암 주먹 이그니', [250, 1.1, -.02], 'abyss'], ['심연 뿔 타락', '#8a2f6a', 'axe', 0, '구리뿔 타룩', [290, 1.1, -.08], 'abyss'],
-  ['혼돈 망치 카오스', '#3a4a9a', 'hammer', 0, '지옥 망치 말포스', [225, 1.2, -.02], 'abyss'], ['심연의 군주 네메시스', '#2a2440', 'axe', 1, '마왕 아즈라크', [180, .9, -.1], 'abyss'],
+  ['혼돈 망치 카오스', '#3a4a9a', 'hammer', 0, '지옥 망치 말포스', [225, 1.2, -.02], 'abyss'], ['심연의 군주 네메시스', '#2a2440', 'axe', 1, '마왕 아즈라크', [318, 1.1, -.05], 'abyss'],
 ].map(([name, skin, wpn, king, base, pal, fx]) => ({ name, skin, wpn, king: !!king, base, pal, fx }));
 
 // 무기 상자에서 얻는 대포 강화
 const WEAPONS = { gun: { name: '총', tip: '발사 속도 +50%' }, cannon: { name: '대포', tip: '포신이 둘' }, tank: { name: '탱크', tip: '4초마다 탱크 출격' } };
-// 무기고: 양옆에서 병사를 쏘아 숫자를 채우면 앞의 무기부터 하나씩 풀림. side 0 왼쪽(포), 1 오른쪽(부대). from 스테이지부터 나옴. 같은 무기를 또 풀면 더 자주 나감
+// 무기고: 양옆에서 병사를 쏘아 숫자를 채우면 앞의 무기부터 하나씩 풀림. gun 은 풀면 대포가 그 무기로 바뀜. side 0 왼쪽(포), 1 오른쪽(부대). from 스테이지부터 나옴. 같은 무기를 또 풀면 더 자주 나감
 const ARMS = {
   barrel: { name: '대포 증설', side: 0, from: 1, tip: '포신이 하나 늘어남' }, horse: { name: '기마대', side: 1, from: 1, cd: 5, tip: '빠른 기병 셋이 돌격' },
-  bolt: { name: '쇠뇌탑', side: 0, from: 3, cd: 2.4, tip: '길로 내려오는 적을 저격' }, ram: { name: '공성추', side: 1, from: 5, cd: 8, tip: '상자를 부수고 보스를 들이받음' },
-  frost: { name: '얼음포', side: 0, from: 7, cd: 10, tip: '길 위의 적과 보스를 얼려 늦춤' }, rocket: { name: '다연장포', side: 0, from: 12, cd: 7, tip: '전장에 로켓 여섯 발' },
+  bolt: { name: '쇠뇌포', side: 0, from: 3, cd: .8, gun: 1, tip: '길 위의 적을 줄줄이 꿰뚫음' }, ram: { name: '공성추', side: 1, from: 5, cd: 8, tip: '상자를 부수고 보스를 들이받음' },
+  frost: { name: '얼음포', side: 0, from: 7, cd: 1.3, gun: 1, tip: '맞은 길의 적과 보스를 얼림' }, rocket: { name: '다연장포', side: 0, from: 12, cd: 2.6, gun: 1, tip: '겨눈 쪽 전장에 로켓 다섯 발' },
   dragon: { name: '화룡', side: 1, from: 16, cd: 14, tip: '전장을 가로지르며 불을 뿜음' },
 };
+const LANE_W = .1;                     // 길을 건너는 적 한 명의 몫: 쏜 병사 한 명이 열을 쓰러뜨림
 const PAD = 1.25, SLOT = [4.5, 6.6, 8.6, 10.4];   // 무기고 받침의 반폭, 무기가 줄 선 자리
 // 스테이지별 [처음부터 가진 것, 상자에서 나오는 것]
 const loadout = L => L === 1 ? [[], ['gun']] : L === 2 ? [[], ['cannon']] : L === 3 ? [[], ['tank']] : L <= 5 ? [['gun'], ['cannon']] : L <= 10 ? [['gun'], ['cannon', 'tank']] : [['gun', 'cannon'], ['tank']];
@@ -87,13 +88,13 @@ const PLAN = [
   [['×10', '×20', '×99', '×999', '×999', '×999'], ['×3', '×5', '×10', '×20', '×50', '×99'], ['+10', '+30', '+100', '+300', '+500', '+999'], ['×2', '×2', '×3', '×5', '×5', '×10']],
 ];
 // 스테이지별 난이도 보정 (봇 시뮬레이션으로 맞춤, 클수록 어려움)
-const ADJ = [1, 1, 1, 1.8, 1.42, 1, 1, 1, 1.35, 1.42, 1.07, 1.35, 1.35, 2.04, 0.94, 0.89, 0.59, 1, 1.28, 1.35, 0.78, 0.5, 0.68, 0.5, 1.07, 0.48, 1.28, 1.78, 0.7, 1.07];
+const ADJ = [1, 1, 1, 1.3, 1.42, 1, 1, 1, 1.35, 1.42, 1.07, 1.35, 0.8, 2.04, 0.94, 0.89, 0.59, 1, 1.28, 1.35, 0.78, 0.5, 0.68, 0.5, 1.07, 0.48, 1.28, 1.78, 0.7, 1.07];
 
 class Run {
   // cap: 화면에 실제로 그리는 병사 수 상한. 넘치면 한 명이 여러 명 몫을 맡음
   constructor(level, cap = { blue: 1300, red: 2400 }) {
     this.level = level; this.cap = cap; this.pace = 1; this.gauge = 0; this.charge = 0; this.ult = null; this.t = 0; this.x = 0; this.tx = 0; this.cd = .4; this.tcd = 2; this.kick = 0;
-    this.arm = {}; this.acd = {}; this.cold = 0; this.shells = []; this.drg = null; this.gear = {}; this.rate = SHOT; this.blue = []; this.red = []; this.rows = []; this.fx = []; this.kills = 0; this.hurt = 0; this.over = null;
+    this.arm = {}; this.acd = {}; this.wp = null; this.shots = []; this.shells = []; this.drg = null; this.gear = {}; this.rate = SHOT; this.blue = []; this.red = []; this.rows = []; this.fx = []; this.kills = 0; this.hurt = 0; this.over = null;
     this.near = 0; this.worst = 0;   // 가장 가까이 온 적: 0 전장, 1 대포 앞 (지금 / 이 판에서 가장 가까웠을 때)
     this.warn = []; this.burst = { w: 0, x: 0, z: 0, n: 0, t: 0 }; this.shake = 0; this.pool = 0;
     this.D = Math.sqrt(FW * 2 * (TOP - ZT) / cap.red * .92); this.hitR = Math.max(.5, this.D * .85);   // 병사 사이 간격, 싸우는 거리
@@ -142,12 +143,13 @@ class Run {
     this.sea = this.Fb * (5 + L * .12) * adj; this.bw = this.sea / n0;    // 처음 전장을 메운 대군과 그 한 명의 몫
     this.sw = (.3 + L * .008) * adj;                                       // 1초에 들어오는 증원
     this.Tw = (1.6 + L * .05) * adj; this.gap = Math.max(8, 12 - L * .12); this.wt = Math.max(1.8, 2.8 - L * .03); this.next = 14; this.raid = 8; this.lastRaid = -1; this.last = '';   // 돌격 물결: 크기, 간격, 예고 시간, 첫 물결
-    this.adj = Math.sqrt(adj); this.leak = (.75 + L * .035) * this.adj; this.tok = this.mouths.map(() => 0);   // 열린 입구마다 1초에 새어 들어오는 적
-    this.rv = 1 + L * .015; this.rl = 1.15 + L * .012;                       // 적이 전장 / 길에서 걷는 속도
-    const hp = Math.round(this.Fb * (5 + L * .1) * Math.sqrt(adj)); this.boss = { ...BOSSES[L - 1], x: 0, z: BOSS_Z, hp, hp0: hp, cd: 5, zone: null, turn: 0, flash: 0, rage: false, y: 16, rot: 0, inv: null, stun: 0, n: 0 }; this.nextInv = Math.max(17, 23 - L * .2);
-    // 처음 대군: 성벽 바로 앞부터 전장 끝까지 빽빽하게
-    const z0 = ZT + 1.2, rowsN = Math.max(1, Math.round((TOP - z0) / Math.sqrt(FW * 2 * (TOP - z0) / n0))), per = Math.ceil(n0 / rowsN);
-    for (let i = 0; i < n0; i++) { const q = Math.floor(i / per), k = (i % per + .25 + (q & 1) * .5) / per; this.spawn(-FW + k * FW * 2, z0 + (q + .5) / rowsN * (TOP - z0), this.bw); }
+    this.adj = Math.sqrt(adj); this.leak = (1.5 + L * .07) * this.adj; this.tok = this.mouths.map(() => 0);   // 열린 입구마다 1초에 새어 들어오는 적
+    this.rv = 1 + L * .015; this.rl = 1 + L * .01;                       // 적이 전장 / 길에서 걷는 속도
+    const hp = Math.round(this.Fb * (8 + L * .12 + Math.max(0, 6 - L * 2)) * Math.sqrt(adj)); this.boss = { ...BOSSES[L - 1], x: 0, z: TOP + 3, hp, hp0: hp, cd: 5, zone: null, turn: 0, flash: 0, rage: false, y: 0, rot: 0, inv: null, stun: 0, n: 0, on: false, x1: 0, z1: BOSS_Z, mv: 0 };
+    // 처음엔 전장이 비어 있고, 대군이 위와 양옆에서 줄지어 행군해 들어와 앞줄부터 자리를 채움 (7초쯤)
+    const z0 = ZT + 1.2, rowsN = Math.max(1, Math.round((TOP - z0) / Math.sqrt(FW * 2 * (TOP - z0) / n0))), per = Math.ceil(n0 / rowsN); this.host = [];
+    for (let i = 0; i < n0; i++) { const q = Math.floor(i / per), k = (i % per + .25 + (q & 1) * .5) / per; this.host.push([-FW + k * FW * 2, z0 + (q + .5) / rowsN * (TOP - z0), .3 + (q + Math.random()) / rowsN * 5.2]); } this.host.reverse();
+    this.bossAt = 10 + Math.min(4, L * .15); this.nextInv = this.bossAt + Math.max(10, 14 - L * .15); this.march = 4; this.lastM = -1; this.cols = [];
   }
   // 구간 s, 길 j 의 높이 z 에서 [왼쪽 끝, 오른쪽 끝]. bare 면 턱을 빼고
   span(s, j, z, bare) {
@@ -195,15 +197,20 @@ class Run {
   waves(dt) {
     const L2 = this.level;
     for (const w of this.warn) if ((w.t -= dt) <= 0 && !w.done) {
-      w.done = true; this.tok[w.m] += (2 + L2 * .15) * this.adj * this.ramp; const W = this.Fb * this.Tw * this.ramp, n = Math.max(6, Math.min(Math.floor(this.cap.red * .14), this.cap.red * 1.15 - this.red.length)); for (let i = 0; i < n; i++) this.spawn(...this.edge(w.door), W / n, { c: w.m, run: 1 }); Hook.sfx('horn');
+      w.done = true; this.tok[w.m] += (18 + L2) * this.adj * this.ramp; const W = this.Fb * this.Tw * this.ramp, n = Math.max(6, Math.min(Math.floor(this.cap.red * .14), this.cap.red * 1.15 - this.red.length)); for (let i = 0; i < n; i++) this.spawn(...this.edge(w.door), W / n, { c: w.m, run: 1 }); Hook.sfx('horn');
     }
     this.warn = this.warn.filter(w => !w.done || w.t > -1.5);
+    while (this.host.length && this.host[this.host.length - 1][2] <= this.t) { const [x, z] = this.host.pop(), a = Math.abs(x) > FW * .62, s = Math.sign(x); this.spawn(a ? s * FW : clamp(x + rnd(-1, 1), -FW, FW), a ? clamp(z + rnd(1, 5), ZT + 2, TOP) : TOP - rnd(0, .4), this.bw, { mx: x, mz: z }); }
+    // 부대가 한 길씩, 주로 대포가 보고 있지 않은 길로 성벽을 넘어 줄지어 다리를 건너옴. 침공 중에는 보스에게 맡김
+    if ((this.march -= dt) <= 0 && !this.boss.inv && this.ways.length) { this.march = Math.max(3.2, 5 - L2 * .05) * rnd(.85, 1.15); const cur = this.trace(0, Z0, this.x)[2], c0 = this.ways.filter(m => m !== cur && Math.random() < (m === this.lastM ? .4 : 1)), c = c0.length ? c0 : this.ways, m = this.lastM = c[Math.floor(Math.random() * c.length)]; this.cols.push({ m, n: Math.round((32 + L2 * 1.4) * this.adj), t: 0 }); }
+    for (const q of this.cols) if ((q.t -= dt) <= 0) { q.t = .26; for (let i = 0; i < 4 && q.n > 0; i++, q.n--) { const f = clamp(.12 + i * .25 + rnd(-.08, .08), 0, 1); this.spawn(xOf(this.span(2, q.m, ZT - .1), f), ZT - .1, LANE_W, { in: 1, sec: 2, j: q.m, f, ox: 0, c: q.m, v: rnd(.97, 1.05) }); } } this.cols = this.cols.filter(q => q.n > 0);
+    if (this.host.length) return;
     this.pool += this.Fb * this.sw * this.ramp * dt; const room = this.cap.red - this.red.length;
     this.fill = Math.min(20, (this.fill || 0) + this.cap.red * .14 * dt); const n = Math.min(room, Math.floor(this.fill)); if (n > 0) { this.fill -= n; const w = this.pool / n; for (let i = 0; i < n; i++) this.spawn(...this.edge('LRFFFFFF'[Math.floor(Math.random() * 8)]), w); this.pool = 0; }   // 자리가 비는 만큼 촘촘히 채워 전장이 늘 꽉 차 보이게
     // 기습: 대포가 보고 있지 않은 길로 몇 명이 성벽을 넘어 바로 뛰어듦. 한 길에 붙박여 있지 못하게 함
     if (L2 >= 2 && this.t >= this.raid && !this.boss.inv) {
       const cur = this.trace(0, Z0, this.x)[2], c = this.ways.filter(m => m !== cur && m !== this.lastRaid), m = (c.length ? c : this.ways.filter(m => m !== cur))[0 | Math.random() * Math.max(1, c.length)]; this.raid = this.t + Math.max(6.5, 9.5 - L2 * .1) * rnd(.85, 1.15) * (this.boss.rage ? .85 : 1);
-      if (m !== undefined) { this.lastRaid = m; const n = Math.round(2 + L2 * .14); for (let i = 0; i < n; i++) { const z = ZT - .1 - (i >> 1) * .4, f = clamp(.5 + (i & 1 ? .22 : -.22) + rnd(-.1, .1), 0, 1); this.spawn(xOf(this.span(2, m, z), f), z, 1, { in: 1, sec: 2, j: m, f, ox: 0, c: m, raid: 1 }); } const [a, b] = this.mouths[m]; this.puffs((a + b) / 2, ZT, '#ffd23c', 12, 1.4); this.say((a + b) / 2, ZT - 1.2, '기습!', '#ffd23c', 1.9); Hook.sfx('horn'); }
+      if (m !== undefined) { this.lastRaid = m; const n = Math.round(2 + L2 * .14); for (let i = 0; i < n; i++) { const z = ZT - .1 - (i >> 1) * .4, f = clamp(.5 + (i & 1 ? .22 : -.22) + rnd(-.1, .1), 0, 1); this.spawn(xOf(this.span(2, m, z), f), z, .7, { in: 1, sec: 2, j: m, f, ox: 0, c: m, raid: 1 }); } const [a, b] = this.mouths[m]; this.puffs((a + b) / 2, ZT, '#ffd23c', 12, 1.4); this.say((a + b) / 2, ZT - 1.2, '기습!', '#ffd23c', 1.9); Hook.sfx('horn'); }
     }
     if (this.t < this.next) return; this.next = this.t + this.gap * (this.boss.rage ? .8 : 1) * rnd(.85, 1.15);
     const ms = this.ways.length ? this.ways : [...this.mouths.keys()], ds = Object.keys(DOORS).filter(d => d !== this.last), door = this.last = ds[Math.floor(Math.random() * ds.length)], m = ms[Math.floor(Math.random() * ms.length)];
@@ -228,7 +235,7 @@ class Run {
     this.gauge = Math.min(1, this.gauge + Math.min(this.charge, dt / 9)); this.charge = 0;   // 아무리 많이 잡아도 다 차는 데 9초는 걸림
     this.scout(dt);
     for (let i = 0; i < this.blue.length; i++) this.moveBlue(this.blue[i], dt);
-    for (let m = 0; m < this.M; m++) if (this.tok[m] < 3) this.tok[m] += this.leak * clamp((this.t - 4) / 80, 0, 1.6) / this.ways.length * dt;
+    for (let m = 0; m < this.M; m++) if (this.tok[m] < 4) this.tok[m] += this.leak * clamp((this.t - 4) / 30, 0, 1) / this.ways.length * dt;
     this.near = 0; for (const e of this.red) this.moveRed(e, dt); this.worst = Math.max(this.worst, this.near);
     this.crowd(this.red); this.crowd(this.blue);
     if (this.ult) this.blaze(dt); this.waves(dt); this.fight(); this.bossAct(dt); this.tick(dt); this.pop(dt);
@@ -243,7 +250,7 @@ class Run {
   blaze(dt) {
     const q = this.ult, z0 = q.z, B = this.boss; q.t += dt; q.z = -2 + (TOP + 3) * Math.min(1, q.t / 1.2); this.shake = Math.max(this.shake, q.t < 1.2 ? .35 : 0);
     if (q.t < 1.6) for (const e of this.red) if (e.w > 0 && e.z < q.z && Math.abs(e.x - q.x) < BEAM) { q.k += e.w; this.kills += e.w; e.w = 0; if (Math.random() < .25) this.puffs(e.x, e.z, '#ffb13c', 1, 1.4); }
-    if (z0 < B.z && q.z >= B.z && Math.abs(B.x - q.x) < BEAM + 1) { B.hp -= B.hp0 * .05; B.flash = .2; this.say(B.x, B.z - 1, '−5%', '#ffe27a', 1.6); if (B.inv && B.inv.ph === 'march') this.push(B.inv.need0 * .35); }
+    if (B.on && z0 < B.z && q.z >= B.z && Math.abs(B.x - q.x) < BEAM + 1) { B.hp -= B.hp0 * .05; B.flash = .2; this.say(B.x, B.z - 1, '−5%', '#ffe27a', 1.6); if (B.inv && B.inv.ph === 'march') this.push(B.inv.need0 * .35); }
     while (q.n < 14 && q.t > q.n * .085) { q.n++; q.booms.push({ x: q.x + rnd(-BEAM, BEAM) * .7, z: Math.min(TOP, q.z + rnd(-1, 1)), t: 0, r: rnd(.9, 1.4) }); if (q.n % 4 === 0) Hook.sfx('boom'); }
     for (const b of q.booms) b.t += dt; if (q.t > 1.9) { if (q.k >= 1) this.say(clamp(q.x, -8, 8), ZT + 4, fmt(q.k) + '명 처치!', '#ffe27a', 1.7); this.ult = null; }
   }
@@ -293,9 +300,9 @@ class Run {
       u.z = nz; return;
     }
     // 전장: 가까운 적에게 달려듦. 돌격대와 탱크, 둘레에 적이 없는 병사는 보스로
-    let tx = I ? 0 : B.x, tz = I ? BOSS_Z : B.z; if (!u.big && u.s >= 6 * CHARGE) { const W = FW * 2, k = clamp(Math.floor(u.z - ZT), 0, Math.ceil(TOP - ZT) - 1) * W + clamp(Math.floor(u.x + FW), 0, W - 1), q = this.src[k]; if (q >= 0) { const x = q % W - FW + .5, z = Math.floor(q / W) + ZT + .5; if (q === k) { tx = u.x + Math.cos(u.s) * 2; tz = u.z + Math.sin(u.s) + .6; } else if (Math.abs(x - u.x) + Math.abs(z - u.z) < 9) { tx = x + (u.s - 3) * .25; tz = z; } } }
+    let tx = I || !B.on ? 0 : B.x, tz = I || !B.on ? BOSS_Z : B.z; if (!u.big && u.s >= 6 * CHARGE) { const W = FW * 2, k = clamp(Math.floor(u.z - ZT), 0, Math.ceil(TOP - ZT) - 1) * W + clamp(Math.floor(u.x + FW), 0, W - 1), q = this.src[k]; if (q >= 0) { const x = q % W - FW + .5, z = Math.floor(q / W) + ZT + .5; if (q === k) { tx = u.x + Math.cos(u.s) * 2; tz = u.z + Math.sin(u.s) + .6; } else if (Math.abs(x - u.x) + Math.abs(z - u.z) < 9) { tx = x + (u.s - 3) * .25; tz = z; } } }
     const dx = tx - u.x, dz = tz - u.z, d = Math.sqrt(dx * dx + dz * dz) || 1, m = Math.min(v, d) / d; u.x = clamp(u.x + dx * m, -FW, FW); u.z = Math.max(ZT + .02, u.z + dz * m);
-    if (!I && Math.hypot((B.x - u.x) * .8, B.z - u.z) < 1.5) { B.hp -= u.w * (B.stun > 0 ? 2 : 1); B.flash = .06; u.w = 0; Hook.sfx('hit'); }
+    if (!I && B.on && Math.hypot((B.x - u.x) * .8, B.z - u.z) < 1.5) { B.hp -= u.w * (B.stun > 0 ? 2 : 1); B.flash = .06; u.w = 0; Hook.sfx('hit'); }
   }
   // 새 구간의 길 j 로 옮겨 탐. 자리가 튀지 않게 어긋난 만큼(ox)은 천천히 없앰
   shift(u, s, z) { const sp = this.span(s, u.j, z, true); u.sec = s; u.f = frac(sp, u.x); u.ox = u.x - xOf(sp, u.f); }
@@ -310,7 +317,7 @@ class Run {
   moveRed(e, dt) {
     if (e.w <= 0) return;
     if (e.in) {
-      const v = this.rl * (e.run ? 1.25 : 1) * (this.cold > 0 ? .35 : 1) * dt;
+      const v = this.rl * (e.run ? 1.25 : 1) * (e.ice > 0 ? .25 : 1) * (e.v || 1) * dt; if (e.ice > 0) e.ice -= dt;
       if (e.sec < 0) { const dx = this.x - e.x, dz = CANNON_Z - e.z, d = Math.sqrt(dx * dx + dz * dz) || 1; e.x += dx / d * Math.min(v, d); e.z += dz / d * Math.min(v, d); this.near = Math.max(this.near, d < .75 ? 1 : .9 + .1 * clamp(1 - d / 8, 0, .99)); return; }
       let nz = e.z - v; 
       if (nz < SEC[e.sec]) {
@@ -320,13 +327,14 @@ class Run {
       }
       e.ox -= clamp(e.ox, -1.5 * dt, 1.5 * dt); e.z = nz; e.x = xOf(this.span(e.sec, e.j, nz), e.f) + e.ox; this.near = Math.max(this.near, .9 * (1 - (nz - Z0) / (ZT - Z0))); return;
     }
+    if (e.mz !== undefined) { const dx = e.mx - e.x, dz = e.mz - e.z, d = Math.hypot(dx, dz), v = 3.6 * dt; if (d <= v + .1) e.mz = undefined; else { e.x += dx / d * v; e.z += dz / d * v; } return; }   // 행군 중
     if (e.c < 0 || !this.ways.includes(e.c)) { let b = -1, bd = 1e9; for (const m of this.ways) { const d = Math.abs((this.mouths[m][0] + this.mouths[m][1]) / 2 - e.x + (e.s - 3) * 1.2); if (d < bd) { bd = d; b = m; } } e.c = b; }
-    const v = this.rv * (e.run ? 2.6 : 1) * clamp(.5 + this.t / 12, .5, 1) * (e.run ? 1 : clamp(1.15 - (e.z - ZT) / 15, .3, 1)) * dt, dz = e.z - ZT;   // 뒤쪽일수록 천천히 밀고 와 전장이 비지 않음
+    const v = this.rv * (e.run ? 2.6 : 1) * (e.run ? 1 : clamp(1.15 - (e.z - ZT) / 15, .3, 1)) * dt, dz = e.z - ZT;   // 뒤쪽일수록 천천히 밀고 와 전장이 비지 않음
     if (e.c < 0) { e.z = Math.max(ZT + .3, e.z - v); return; }
     const [ml, mr] = this.mouths[e.c], c = (ml + mr) / 2, dx = c - e.x, far = Math.abs(dx) > (mr - ml) / 2 - .2;
     if (dz > 1.2) { const k = e.run ? 1 : .3, d = Math.hypot(dx * k, dz) || 1; e.x += dx * k / d * v; e.z -= dz / d * v; }
     else if (far) { e.x += Math.sign(dx) * v; e.z = Math.max(ZT + .1, e.z - v * .3); }
-    else { e.z = Math.max(ZT + .05, e.z - v); if (e.z < ZT + .25 && this.tok[e.c] >= 1) { this.tok[e.c]--; e.in = 1; e.sec = 2; e.j = e.c; e.w = 1; e.f = frac(this.mouths[e.c], e.x); e.ox = 0; e.z = ZT - .01; } }
+    else { e.z = Math.max(ZT + .05, e.z - v); if (e.z < ZT + .25 && this.tok[e.c] >= 1) { this.tok[e.c]--; e.in = 1; e.sec = 2; e.j = e.c; e.w = LANE_W; e.v = rnd(.92, 1.12); e.f = frac(this.mouths[e.c], e.x); e.ox = 0; e.z = ZT - .01; } }
   }
   // 아군과 적은 맞닿으면 서로의 몫만큼 쓰러짐
   fight() {
@@ -345,31 +353,42 @@ class Run {
   stock(s, n) {
     const d = this.depot[s], a = d.q[0]; if (!a) return; a.n -= n; d.flash = .08; Hook.sfx('hit'); if (a.n > 1e-6) return;
     d.q.shift(); d.slide = 1; const lv = this.arm[a.k] = (this.arm[a.k] || 0) + 1; this.acd[a.k] = Math.min(this.acd[a.k] || 9, .8); this.shake = Math.max(this.shake, .5);
-    this.puffs(d.x, SLOT[0], '#ffe27a', 26, 1.8); this.puffs(d.x, SLOT[0], '#7ad0ff', 14, 1.4); this.fx.push({ k: 'w', x: d.x, z: SLOT[0], y: 0, w: a.k, t: 0 }); this.say(clamp(d.x, -7.5, 7.5), SLOT[0] + 1.6, ARMS[a.k].name + (lv > 1 && a.k !== 'barrel' ? ' 강화!' : ' 해금!'), '#ffe27a', 2); Hook.sfx('jack');
+    this.puffs(d.x, SLOT[0], '#ffe27a', 26, 1.8); this.puffs(d.x, SLOT[0], '#7ad0ff', 14, 1.4); this.fx.push({ k: 'w', x: d.x, z: SLOT[0], y: 0, w: a.k, t: 0 }); this.say(clamp(d.x, -7.5, 7.5), SLOT[0] + 1.6, ARMS[a.k].name + (lv > 1 && a.k !== 'barrel' ? ' 강화!' : ' 해금!'), '#ffe27a', 2); Hook.sfx('jack'); if (ARMS[a.k].gun) this.use(a.k);
   }
-  // 성벽 위에 세운 무기의 자리
-  post(k) { return -(this.XO + 1.6 + ['bolt', 'frost', 'rocket'].indexOf(k) * 2.3); }
+  // 손에 든 무기 바꾸기. null 은 처음 대포
+  use(k) { if (k && !this.arm[k]) return false; if (this.wp !== k) { this.wp = k; if (k) this.acd[k] = Math.min(this.acd[k] || 0, .3); this.fx.push({ k: 'r', x: this.x, z: CANNON_Z, r: 2.2, t: 0 }); this.puffs(this.x, CANNON_Z, '#ffe27a', 12, 1.2); } return true; }
+  get guns() { return [null, ...Object.keys(ARMS).filter(k => ARMS[k].gun && this.arm[k])]; }
   ready(k, dt) { const lv = this.arm[k]; if (!lv) return false; if ((this.acd[k] = (this.acd[k] || 0) - dt) > 0) return false; this.acd[k] = ARMS[k].cd * Math.pow(.72, lv - 1); return true; }
   arms(dt) {
-    const U = this.ups0, B = this.boss, I = B.inv, unit = o => this.blue.push({ x: this.x, z: 1.2, r: 0, big: 1, s: 0, ...o }); this.cold = Math.max(0, this.cold - dt);
+    const U = this.ups0, B = this.boss, I = B.inv, unit = o => this.blue.push({ x: this.x, z: 1.2, r: 0, big: 1, s: 0, ...o });
     for (const d of this.depot) { d.slide = Math.max(0, d.slide - dt * 3); d.flash = Math.max(0, d.flash - dt); }
     // 부대는 대포가 길을 보고 있을 때 출격
     if (this.armAt(this.x) === undefined) {
       if (this.ready('horse', dt)) { for (const i of [-1, 0, 1]) unit({ k: 'horse', x: this.x + i * .55, z: 1.2 - Math.abs(i) * .5, w: U * .45, q: U * .25, v: 1.5, s: i + 1 }); Hook.sfx('horn'); }
       if (this.ready('ram', dt)) { unit({ k: 'ram', w: U * 4, q: U * 1.2, v: .8 }); Hook.sfx('cannon'); }
     }
-    // 쇠뇌탑: 대포에 가장 가까운 적부터, 없으면 내려오는 보스를
-    if (this.arm.bolt && this.ready('bolt', dt)) {
-      const es = this.red.filter(e => e.in && e.w > 0 && e.z < ZT - 1).sort((a, b) => a.z - b.z).slice(0, 2), shot = (x, z) => this.fx.push({ k: 'b', x0: this.post('bolt'), x, z, t: 0 });
-      for (const e of es) { e.w = 0; this.kills++; shot(e.x, e.z); this.puffs(e.x, e.z, '#ffb08a', 4); }
-      if (es.length) Hook.sfx('shot'); else if (I && I.ph === 'march') { shot(B.x, B.z); this.push(U * .35); } else this.acd.bolt = .2;
+    // 손에 든 무기: 병사와 함께, 대포가 보는 길로 나감
+    const w = this.wp; if (w && this.armAt(this.x) === undefined && this.ready(w, dt)) {
+      const js = this.trace(0, Z0, this.x);
+      if (w === 'rocket') { const [l, q] = this.mouths[js[2]], m = (l + q) / 2; for (let i = 0; i < 5; i++) this.shells.push({ x0: this.x, x: clamp(m + rnd(-4.5, 4.5), -FW, FW), z: ZT + rnd(1.5, 10), t: -i * .09 }); Hook.sfx('cannon'); }
+      else { const n = Math.min(3, this.barrels); for (let i = 0; i < n; i++) this.shots.push({ k: w, x: this.x, x0: this.x, z: .9, js, f: n > 1 ? .22 + i / (n - 1) * .56 : .5 }); Hook.sfx(w === 'bolt' ? 'cannon' : 'plus'); }
     }
-    if (this.arm.frost && (this.red.some(e => e.in && e.z < 9) || (I && I.ph === 'march')) && this.ready('frost', dt)) { this.cold = 3.5; this.say(0, 7, '꽁꽁!', '#bfeaff', 1.6); for (const e of this.red) if (e.in) this.puffs(e.x, e.z, '#d8f4ff', 1); Hook.sfx('plus'); } else if (this.acd.frost > 0) this.acd.frost -= dt;
-    if (this.ready('rocket', dt)) { const f = this.red.filter(e => !e.in && e.z < TOP - 2); for (let i = 0; i < 6 && f.length; i++) { const e = f[Math.floor(Math.random() * f.length)]; this.shells.push({ x: clamp(e.x, -15, 15), z: e.z, t: -i * .12 }); } Hook.sfx('cannon'); }
+    for (const q of this.shots) this.flyShot(q, dt); this.shots = this.shots.filter(q => !q.done);
     for (const q of this.shells) if ((q.t += dt) >= .9 && !q.done) { q.done = true; this.burn(e => Math.hypot(e.x - q.x, e.z - q.z) < 1.8); this.fx.push({ k: 'x', x: q.x, z: q.z, r: 1.8, t: 0 }); this.shake = Math.max(this.shake, .3); Hook.sfx('boom'); }
     this.shells = this.shells.filter(q => !q.done);
     if (this.ready('dragon', dt)) { this.drg = { t: 0, x: -FW, z: ZT + rnd(4, 8), n: 0 }; Hook.sfx('roar'); }
     if (this.drg) { const d = this.drg; d.t += dt; d.x = -FW + d.t / 3 * FW * 2; this.burn(e => Math.abs(e.x - d.x - .5) < 1.4 && Math.abs(e.z - d.z) < 1.5); if (d.t > d.n * .12) { d.n++; this.fx.push({ k: 'x', x: d.x, z: d.z + rnd(-.8, .8), r: 1.3, t: 0 }); } if (d.t > 3) this.drg = null; }
+  }
+  // 길을 따라 날아가는 쇠뇌 화살과 얼음 덩이. 쇠뇌는 꿰뚫고, 얼음은 길의 적을 얼리다가 전장에서 터짐
+  flyShot(q, dt) {
+    const z0 = q.z, B = this.boss, I = B.inv, ice = q.k === 'frost', U = this.ups0; q.z += (ice ? 12 : 19) * dt; const s = q.z < Z0 ? -1 : q.z < SEC[1] ? 0 : q.z < SEC[2] ? 1 : 2;
+    if (q.z < Z0) q.x = mix2(q.x0, xOf(this.span(0, q.js[0], Z0, true), q.f), clamp((q.z - .9) / (Z0 - .9), 0, 1)); else if (q.z < ZT) q.x = xOf(this.span(s, q.js[s], q.z, true), q.f);
+    if (q.z < ZT) {
+      for (const e of this.red) if (e.in && e.w > 0 && e.z > z0 - .5 && e.z < q.z + .3 && (e.sec < 0 ? Math.abs(e.x - q.x) < 1.1 : e.sec === Math.max(0, s) && e.j === q.js[e.sec])) { if (ice) { if (!(e.ice > 0)) this.puffs(e.x, e.z, '#d8f4ff', 1); e.ice = 4; } else if (Math.abs(e.x - q.x) < .75) { e.w = 0; this.kills++; this.charge += .004; this.puffs(e.x, e.z, '#ffb08a', 2); } }
+      if (I && I.ph === 'march' && !q.hit && q.z > B.z - .8 && z0 < B.z + .5 && (I.sec < 0 ? Math.abs(B.x - q.x) < 1.8 : I.sec === Math.max(0, s) && I.js[I.sec] === q.js[I.sec])) { q.hit = 1; if (ice) B.ice = 2.5; this.push(U * (ice ? .12 : .3)); this.puffs(B.x, B.z, ice ? '#bfeaff' : '#ffe0a0', 10, 1.4); if (!ice) q.done = 1; }
+      if (s >= 0) { const row = this.rows[s], l = row.lanes[q.js[s]]; if (l.crate && l.crate.hp > 0 && q.z > row.z - .7) { l.crate.hp -= U * (ice ? .3 : .7); l.crate.flash = .08; q.done = 1; this.puffs(q.x, row.z - .7, '#c98a4e', 5); if (l.crate.hp <= 0) this.smash(l, row); } }
+    } else if (ice) { q.done = 1; this.burn(e => Math.hypot(e.x - q.x, e.z - q.z - 1) < 1.9); this.fx.push({ k: 'i', x: q.x, z: q.z + 1, r: 1.9, t: 0 }); }
+    else { this.burn(e => Math.abs(e.x - q.x) < .55 && e.z > z0 - .3 && e.z < q.z + .3); if (B.on && !I && Math.abs(B.x - q.x) < 1.4 && q.z > B.z) { B.hp -= this.Fb * .04; B.flash = .06; q.done = 1; } if (q.z > ZT + 8) q.done = 1; }
   }
   // 전장의 적 가운데 f 에 걸리는 적을 태움
   burn(f) { for (const e of this.red) if (!e.in && e.w > 0 && f(e)) { const q = this.burst; q.w += e.w; q.x += e.x; q.z += e.z; q.n++; this.kills += e.w; this.charge += e.w / (this.Fb * 5); e.w = 0; if (Math.random() < .3) this.puffs(e.x, e.z, '#ffb13c', 1, 1.3); } }
@@ -377,9 +396,9 @@ class Run {
   // ── 보스 침공: 예고 → 뛰어올라 성문에 착지 → 길을 따라 대포로 행군. 충분히 쏘면 전장으로 날아가 쓰러짐 ──
   invade(dt) {
     const B = this.boss, L = this.level;
-    // 등장: 하늘에서 떨어짐
-    if (this.t < .9) { B.y = 16 * (1 - (this.t / .9) ** 2); return true; }
-    if (!B.landed) { B.landed = true; B.y = 0; this.shake = 1; this.puffs(B.x, B.z, '#e6d7b0', 40, 2.4); this.fx.push({ k: 'r', x: B.x, z: B.z, r: 6, t: 0 }); Hook.sfx('boom'); }
+    // 등장: 대군이 자리 잡은 뒤 위쪽에서 성큼성큼 걸어 들어옴
+    if (!B.on) { if (this.t < this.bossAt) return true; B.on = true; B.come = 0; Hook.sfx('roar'); this.shake = .6; }
+    if (B.come !== undefined) { B.come += dt; this.stride(dt, 0, BOSS_Z, 3.6); if (B.z > BOSS_Z + .05) return true; B.come = undefined; this.shake = 1; this.puffs(B.x, B.z, '#e6d7b0', 40, 2.4); this.fx.push({ k: 'r', x: B.x, z: B.z, r: 6, t: 0 }); Hook.sfx('boom'); return true; }
     if (B.stun > 0) { B.stun -= dt; B.rot = Math.sin(this.t * 5) * .06 + (B.stun > .4 ? 1 : B.stun / .4) * .35; if (B.stun <= 0) B.rot = 0; return true; }
     let I = B.inv;
     if (!I) {
@@ -387,15 +406,15 @@ class Run {
       const clean = this.paths.filter(p => p.js.every((j, s) => !this.shut(s, j))), pool = clean.length ? clean : this.paths, cur = this.trace(0, Z0, this.x).join(), other = pool.filter(p => p.k !== cur), ps = other.length ? other : pool, p = ps[Math.floor(Math.random() * ps.length)];
       const need = (this.ups0 + this.out) / 2 * (2.4 + L * .045) * (1 + B.n * .12); B.n++; I = B.inv = { ph: 'warn', t: 0, js: p.js, xm: p.xm, sec: 2, x0: B.x, z0: B.z, need, need0: need, step: 0 }; this.shake = .5; Hook.sfx('roar'); return true;
     }
-    I.t += dt; const [ml, mr] = this.mouths[I.js[2]], mx = (ml + mr) / 2;
+    B.rot = 0; I.t += dt; const [ml, mr] = this.mouths[I.js[2]], mx = (ml + mr) / 2;
     if (I.ph === 'warn') { B.y = Math.abs(Math.sin(I.t * 9)) * .35; if (I.t > 1.6) { I.ph = 'leap'; I.t = 0; } }
     else if (I.ph === 'leap') {
       const k = Math.min(1, I.t / .8); B.x = mix2(I.x0, mx, k); B.z = mix2(I.z0, ZT - .2, k); B.y = Math.sin(k * Math.PI) * 5; if (k < 1) return true;
       I.ph = 'march'; I.t = 0; B.y = 0; let hit = 0; for (const u of this.blue) if (Math.hypot(u.x - B.x, (u.z - B.z) / .8) < 3) { hit += u.w; u.w = 0; }
       this.shake = 1; this.puffs(B.x, B.z, '#e6d7b0', 40, 2.4); this.fx.push({ k: 'r', x: B.x, z: B.z, r: 5, t: 0 }); if (hit >= 1) this.say(B.x, B.z + 2, '−' + fmt(hit), '#ff6a50', 1.3); Hook.sfx('boom');
-      const n = Math.round((2 + L * .08) * (B.king ? 1.5 : 1)); for (let i = 0; i < n; i++) this.spawn(mx, ZT - .1 - (i >> 1) * .4, 1, { in: 1, sec: 2, j: I.js[2], f: clamp(.5 + (i & 1 ? .3 : -.3) + rnd(-.1, .1), 0, 1), ox: 0, c: I.js[2] });
+      const n = Math.round((2 + L * .08) * (B.king ? 1.5 : 1)); for (let i = 0; i < n; i++) this.spawn(mx, ZT - .1 - (i >> 1) * .4, .7, { in: 1, sec: 2, j: I.js[2], f: clamp(.5 + (i & 1 ? .3 : -.3) + rnd(-.1, .1), 0, 1), ox: 0, c: I.js[2] });
     } else if (I.ph === 'march') {
-      const v = (1 + L * .008) * (this.cold > 0 ? .45 : 1) * dt; B.z -= v; B.y = Math.abs(Math.sin(I.t * 5)) * .22; B.rot = Math.sin(I.t * 5) * .05;
+      const v = (1 + L * .008) * (B.ice > 0 ? .45 : 1) * dt; B.ice = (B.ice || 0) - dt; B.z -= v; B.y = Math.abs(Math.sin(I.t * 5)) * .22; B.rot = Math.sin(I.t * 5) * .05;
       if (I.t > I.step) { I.step += .63; this.shake = Math.max(this.shake, .22); this.puffs(B.x, B.z, '#e6d7b0', 5, 1.2); Hook.sfx('step'); }
       if (I.sec >= 0 && B.z < SEC[I.sec]) I.sec--;
       if (I.sec >= 0) { const [l, r] = this.span(I.sec, I.js[I.sec], B.z, true), lane = this.rows[I.sec].lanes[I.js[I.sec]]; B.x += clamp((l + r) / 2 - B.x, -3 * dt, 3 * dt); if (lane.crate && lane.crate.hp > 0 && B.z < lane.z) this.smash(lane, this.rows[I.sec]); this.near = Math.max(this.near, .9 * (1 - (B.z - Z0) / (ZT - Z0))); }
@@ -407,6 +426,8 @@ class Run {
     }
     return true;
   }
+  // 보스가 (x, z) 쪽으로 쿵쿵 걸어감
+  stride(dt, x, z, v) { const B = this.boss, dx = x - B.x, dz = z - B.z, d = Math.hypot(dx, dz), m = Math.min(d, v * dt); if (d > .05) { B.x += dx / d * m; B.z += dz / d * m; B.wk = (B.wk || 0) + dt * (2 + v); } B.y = d > .1 ? Math.abs(Math.sin(B.wk * 1.6)) * .28 : 0; B.rot = d > .1 ? Math.sin(B.wk * 1.6) * .06 : 0; if (d > .1 && (B.ft = (B.ft || 0) - dt) <= 0) { B.ft = .55; this.puffs(B.x, B.z, '#e6d7b0', 4, 1.1); if (v > 3) { this.shake = Math.max(this.shake, .25); Hook.sfx('step'); } } }
   push(n) {
     const B = this.boss, I = B.inv; if (!I || I.ph !== 'march') return; I.need -= n; B.flash = .06; Hook.sfx('hit'); if (I.need > 0) return;
     I.ph = 'fly'; I.t = 0; I.x0 = B.x; I.z0 = B.z; B.hp -= B.hp0 * .08; B.flash = .3; this.shake = 1; this.puffs(B.x, B.z, '#ffcf5a', 40, 2.2); this.fx.push({ k: 'x', x: B.x, z: B.z, r: 2.6, t: 0 }); this.say(clamp(B.x, -6, 6), B.z + 1.5, '보스 격퇴!', '#ffe27a', 2.4); Hook.sfx('ult');
@@ -416,12 +437,15 @@ class Run {
     const B = this.boss, L = this.level; B.flash = Math.max(0, B.flash - dt);
     if (!B.rage && B.hp < B.hp0 / 2) { B.rage = true; B.cd = Math.min(B.cd, 1); if (!B.inv) { B.hp = Math.max(B.hp, B.hp0 * .45); B.zone = null; this.nextInv = this.t; } this.shake = .6; this.say(B.x, B.z - 2, '분노!', '#ff5a3c', 2); Hook.sfx('roar'); }
     if (this.invade(dt)) return;
-    if (B.zone) {
+    if (B.zone) { B.y = 0; B.rot = 0;
       const q = B.zone; q.t -= dt; if (q.t > 0) return; let hit = 0;
       for (const u of this.blue) { const dx = u.x - q.x, dz = (u.z - q.z) / .8; const d = Math.sqrt(dx * dx + dz * dz); if (d < q.r) { hit += u.w; u.w = 0; } else if (d < q.r * 2 && u.z >= ZT) { const m = (q.r * 2 - d) * .7 / d; u.x = clamp(u.x + dx * m, -FW, FW); u.z = clamp(u.z + dz * m, ZT + .02, TOP); } }
       this.puffs(q.x, q.z, '#e6d7b0', 24, 1.6); this.shake = .7; if (hit >= 1) this.say(q.x, q.z, '−' + fmt(hit), '#ff6a50', 1.3); Hook.sfx('boom'); B.zone = null; B.cd = Math.max(1.8, 2.7 - L * .03) * (B.rage ? .75 : 1); return;
     }
-    if ((B.cd -= dt) > 0 || this.t < 4) return; B.turn++;
+    // 가만히 서 있지 않고, 아군이 가장 많이 몰린 쪽으로 전장을 누비며 다가감
+    if ((B.mv -= dt) <= 0) { B.mv = rnd(1.4, 2.4); let sx = 0, sw = 0, sz = 0; for (const u of this.blue) if (u.z > ZT + .5) { sx += u.x * u.w; sz += u.z * u.w; sw += u.w; } const f = sw > 0 && Math.random() < .7; B.x1 = clamp(f ? sx / sw + rnd(-3, 3) : rnd(-9, 9), -9.5, 9.5); B.z1 = clamp(f ? sz / sw + 1.5 : rnd(14.5, 18), 14.3, 18); }
+    this.stride(dt, B.x1, B.z1, 2 + L * .02 + (B.rage ? .5 : 0));
+    if ((B.cd -= dt) > 0) return; B.turn++;
     // 보스 가까이(8칸 안) 다가온 아군 중 가장 많이 몰린 곳을 내려침
     const near = this.blue.filter(u => u.z > B.z - 8 && Math.abs(u.x) < 11); if (!near.length) { B.cd = .5; return; } const x = near.reduce((a, u) => a + u.x * u.w, 0) / near.reduce((a, u) => a + u.w, 0), tele = Math.max(.8, 1.4 - L * .025);
     const z = clamp(near.reduce((a, u) => a + u.z * u.w, 0) / near.reduce((a, u) => a + u.w, 0), B.z - 6, B.z - 1);

@@ -24,7 +24,7 @@ cat > "$APP/Contents/Info.plist" <<'P'
 <key>CFBundleName</key><string>로드 러시</string><key>CFBundleDisplayName</key><string>로드 러시</string>
 <key>CFBundleIdentifier</key><string>local.game.lordrush</string><key>CFBundleExecutable</key><string>LordRush</string>
 <key>CFBundleIconFile</key><string>icon</string><key>CFBundlePackageType</key><string>APPL</string>
-<key>CFBundleShortVersionString</key><string>1.2.0</string><key>CFBundleVersion</key><string>3</string>
+<key>CFBundleShortVersionString</key><string>1.3.0</string><key>CFBundleVersion</key><string>4</string>
 <key>LSMinimumSystemVersion</key><string>13.0</string><key>NSHighResolutionCapable</key><true/>
 <key>LSApplicationCategoryType</key><string>public.app-category.strategy-games</string>
 </dict></plist>

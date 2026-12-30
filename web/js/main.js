@@ -3,9 +3,9 @@
 const $ = s => document.querySelector(s), cv = $('#cv'), cx = cv.getContext('2d'), ui = $('#ui');
 const KEY = 'lordrush.stages.v2', PACE = { slow: .45, mid: .65, fast: .9 };
 let W = 0, HH = 0, run = null, paused = false, ended = 0, keys = {}, ac = null, demo = null;
-let S = { open: 1, stars: {}, mute: false, pace: 'mid', zw: 0, zk: 0 };
+let S = { open: 1, stars: {}, mute: false, pace: 'mid', zw: 0, zk: 0, spd: 1 };
 try { const j = window.__SAVE__ || localStorage.getItem(KEY); if (j) S = { ...S, ...JSON.parse(j) }; } catch (e) { /* 새로 시작 */ }
-S.open = clamp(Math.floor(+S.open) || 1, 1, LEVELS); if (!PACE[S.pace]) S.pace = 'mid';
+S.open = clamp(Math.floor(+S.open) || 1, 1, LEVELS); if (!PACE[S.pace]) S.pace = 'mid'; if (![1, 2, 3].includes(S.spd)) S.spd = 1;
 function save() { const j = JSON.stringify(S); try { localStorage.setItem(KEY, j); } catch (e) { /* noop */ } try { window.webkit.messageHandlers.save.postMessage(j); } catch (e) { /* 브라우저 */ } }
 
 const lastS = {}, SND = { shot: [[760, .03, 'triangle', .02]], cannon: [[120, .16, 'triangle', .13]], plus: [[880, .07, 'sine', .07]], jack: [[523, .1, 'triangle', .14], [784, .1, 'triangle', .14, .09], [1047, .25, 'triangle', .14, .18]], bad: [[240, .14, 'triangle', .1]], ult: [[70, .9, 'sawtooth', .16], [140, .7, 'triangle', .2], [523, .5, 'triangle', .12, .1]], roar: [[62, 1.1, 'sawtooth', .2], [93, .9, 'sawtooth', .12], [47, 1.3, 'triangle', .22]], step: [[58, .22, 'triangle', .3]], hit: [[150, .09, 'triangle', .12]], boom: [[95, .3, 'triangle', .24]], horn: [[220, .4, 'triangle', .13]], win: [[523, .14, 'triangle', .15], [659, .14, 'triangle', .15, .14], [784, .14, 'triangle', .15, .28], [1047, .4, 'triangle', .15, .42]], lose: [[392, .2, 'triangle', .13], [330, .2, 'triangle', .13, .2], [262, .4, 'triangle', .13, .4]] };
@@ -13,7 +13,7 @@ Hook.sfx = k => { if (S.mute || !ac || ac.state !== 'running' || !run) return; c
 const wake = () => { try { ac = ac || new AudioContext(); if (ac.state !== 'running') ac.resume(); } catch (e) { /* 소리 없이 */ } };
 
 const btn = (a, t, c = '') => `<button class="btn ${c}" data-a="${a}">${t}</button>`;
-function show(h) { ui.innerHTML = h; $('#pause').hidden = $('#ult').hidden = !!h || !run; const b = ui.querySelector('[data-f]') || ui.querySelector('.btn:last-child'); if (b) b.focus({ preventScroll: true }); }
+function show(h) { ui.innerHTML = h; $('#pause').hidden = $('#spd').hidden = $('#ult').hidden = !!h || !run; $('#wps').hidden = true; const b = ui.querySelector('[data-f]') || ui.querySelector('.btn:last-child'); if (b) b.focus({ preventScroll: true }); }
 // 무기 전체: [이름, 처음 나오는 스테이지, 효과]
 const ALL_ARMS = { gun: ['총', 1, WEAPONS.gun.tip], cannon: ['대포', 2, WEAPONS.cannon.tip], tank: ['탱크', 3, WEAPONS.tank.tip], ...Object.fromEntries(Object.entries(ARMS).sort((a, b) => a[1].from - b[1].from).map(([k, a]) => [k, [a.name, a.from, a.tip]])) };
 function home() {
@@ -45,28 +45,39 @@ function finish() {
 }
 document.addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (!b || b.disabled) return; const [k, v] = b.dataset.a.split(':'); A[k](v); });
 $('#pause').addEventListener('click', A.pause);
+// 배속: 1 → 2 → 3 → 1 (버튼 또는 F)
+const spd = d => { S.spd = (S.spd + d - 1) % 3 + 1; const b = $('#spd'); b.textContent = S.spd + '배속'; b.classList.toggle('on', S.spd > 1); if (d) save(); }; $('#spd').addEventListener('click', () => { spd(1); $('#spd').blur(); });
 const ult = () => { if (run && !paused && !run.over) run.fire(); }; $('#ult').addEventListener('click', () => { ult(); $('#ult').blur(); });
 
 // 조작: 마우스 위치를 부드럽게 따라감 / 트랙패드 두 손가락 쓸기 / 화살표
 const aim = e => { if (run) run.tx = (e.clientX - W / 2) / (run.zombie ? Z3(0, 0) : P(0, CANNON_Z))[2]; };
 addEventListener('pointerdown', e => { wake(); if (e.target === cv) aim(e); }); cv.addEventListener('pointermove', aim);
 addEventListener('wheel', e => { if (run && !paused) { run.tx = clamp(run.tx + e.deltaX * .016, -(run.AX || 4), run.AX || 4); e.preventDefault(); } }, { passive: false });
-addEventListener('keydown', e => { wake(); if (e.metaKey || e.ctrlKey) return; keys[e.key] = 1; if (e.key === ' ' && !ui.innerHTML) { e.preventDefault(); if (!e.repeat) ult(); } if (e.key === 'Escape') { e.preventDefault(); if (paused) A.resume(); else A.pause(); } });
+addEventListener('keydown', e => { wake(); if (e.metaKey || e.ctrlKey) return; keys[e.key] = 1; if (e.key === ' ' && !ui.innerHTML) { e.preventDefault(); if (!e.repeat) ult(); } if ((e.key === 'f' || e.key === 'F' || e.key === 'ㄹ') && !ui.innerHTML && !e.repeat) spd(1); if (/^[1-4]$/.test(e.key) && !ui.innerHTML) pick(e.key - 1); if (e.key === 'Escape') { e.preventDefault(); if (paused) A.resume(); else A.pause(); } });
 addEventListener('keyup', e => { delete keys[e.key]; }); addEventListener('blur', () => { keys = {}; A.pause(); });
 function resize() { const d = Math.min(2, devicePixelRatio || 1); W = innerWidth; HH = innerHeight; cv.width = W * d; cv.height = HH * d; cx.setTransform(d, 0, 0, d, 0, 0); } addEventListener('resize', resize);
 
+// 왼쪽 아래: 지금 들 수 있는 무기. 누르거나 숫자 키로 바꿔 듦
+function gunUi(r) {
+  const el = $('#wps'), g = r.zombie ? [null] : r.guns, id = g.join() + '|' + r.wp + '|' + g.map(k => r.arm && r.arm[k]); el.hidden = g.length < 2 || !!ui.innerHTML; if (el.dataset.id === id) return; el.dataset.id = id;
+  el.innerHTML = g.map((k, i) => `<button data-g="${i}" class="${k === r.wp ? 'on' : ''}" aria-label="${k ? ARMS[k].name : '대포'}"><canvas width="104" height="104"></canvas><b>${i + 1}</b></button>`).join(''); el.querySelectorAll('canvas').forEach((v, i) => v.getContext('2d').drawImage(armPic(g[i] || 'cannon', false), 0, 0, 104, 104));
+}
+const pick = i => { if (run && !run.zombie && !run.over && !paused && i < run.guns.length) { run.use(run.guns[i]); Hook.sfx('plus'); } };
+$('#wps').addEventListener('click', e => { const b = e.target.closest('[data-g]'); if (b) pick(+b.dataset.g); });
 function gaugeUi(r) { const ub = $('#ult'), full = r.gauge >= 1, pc = Math.floor(r.gauge * 100); if (ub.dataset.p !== pc + '') { ub.dataset.p = pc; ub.style.setProperty('--p', pc + '%'); ub.classList.toggle('on', full); ub.querySelector('small').textContent = full ? 'Space' : pc + '%'; } }
 function hud(c) {
-  gaugeUi(run); if (run.zombie) return zhud(c, run, W, HH);
+  gaugeUi(run); if (run.zombie) gunUi(run); if (run.zombie) return zhud(c, run, W, HH);
   const r = run, B = r.boss, w = Math.min(340, W - 170), x = W / 2 - w / 2; c.fillStyle = 'rgba(31,40,66,.85)'; rr(c, x - 6, 15, w + 12, 24, 10); c.fill();
-  c.fillStyle = B.rage ? (Math.sin(r.t * 10) > 0 ? '#ff2a1a' : '#b3180c') : '#e2402f'; rr(c, x, 20, Math.max(0, w * B.hp / B.hp0), 14, 5); c.fill(); label(c, `${B.name}  ${fmt(B.hp)}${B.rage ? '  분노' : ''}`, W / 2, 56, 17, B.rage ? '#ffb0a0' : '#fff');
+  if (!B.on) { const q = clamp(r.t / r.bossAt, 0, 1); c.fillStyle = '#7a6cb0'; rr(c, x, 20, Math.max(0, w * q), 14, 5); c.fill(); label(c, `${B.name} 도착까지 ${Math.max(1, Math.ceil(r.bossAt - r.t))}초`, W / 2, 56, 17, '#e6dcff'); }
+  else { c.fillStyle = B.rage ? (Math.sin(r.t * 10) > 0 ? '#ff2a1a' : '#b3180c') : '#e2402f'; rr(c, x, 20, Math.max(0, w * B.hp / B.hp0), 14, 5); c.fill(); label(c, `${B.name}  ${fmt(B.hp)}${B.rage ? '  분노' : ''}`, W / 2, 56, 17, B.rage ? '#ffb0a0' : '#fff'); }
   badge(c, `적 ${fmt(r.redN)}`, W - 64, 84, '#b5362a', 15); badge(c, `처치 ${fmt(r.kills)}`, W - 64, 114, '#c7741a', 15);
-  const up = [...Object.keys(r.gear), ...Object.keys(r.arm)]; up.forEach((k, i) => { const y = 34 + i * 42; c.fillStyle = 'rgba(251,243,223,.92)'; rr(c, 12, y - 19, 38, 38, 9); c.fill(); c.drawImage(armPic(k, false), 13, y - 19, 36, 36); if (r.arm[k] > 1) label(c, '×' + r.arm[k], 44, y + 13, 13, '#ffe27a'); });
+  const up = [...Object.keys(r.gear), ...Object.keys(r.arm).filter(k => !ARMS[k].gun)]; gunUi(r); up.forEach((k, i) => { const y = 34 + i * 42; c.fillStyle = 'rgba(251,243,223,.92)'; rr(c, 12, y - 19, 38, 38, 9); c.fill(); c.drawImage(armPic(k, false), 13, y - 19, 36, 36); if (r.arm[k] > 1) label(c, '×' + r.arm[k], 44, y + 13, 13, '#ffe27a'); });
   invasionHud(c, r);
   const [bx, by, bk] = P(r.x, CANNON_Z); if (!(B.inv && B.inv.ph === 'warn')) badge(c, fmt(r.blueN), bx, by - bk * 2.1, '#1f62b0', Math.max(14, bk * .38));
   if (r.near > .62 && !r.over && !(B.inv && B.inv.ph === 'march') && Math.sin(r.t * 12) > -.4) label(c, r.near >= .9 ? '대포 앞까지 왔습니다!' : '적이 길로 내려옵니다!', W / 2, HH * .74, r.near >= .9 ? 28 : 21, '#ffd23c', 'rgba(140,16,8,.95)');
-  if (r.t < 3.5) label(c, `${r.level}스테이지 · ${r.map}`, W / 2, HH * .3, 24, '#ffe27a');
-  if (r.t < 7 && r.level <= 4) { label(c, '마우스로 대포를 옮겨 갈래 길 중 하나로 쏘세요', W / 2, HH * .93 - 24, 19, '#fff'); label(c, '양옆 무기고에 병사를 쏘아 숫자를 채우면 무기가 풀립니다. 적이 대포에 닿으면 끝나요', W / 2, HH * .93 + 2, 15, '#ffd9cf'); }
+  if (r.t < 3.5) label(c, `${r.level}스테이지 · ${r.map}`, W / 2, HH * .3, 24, '#ffe27a'); if (r.t > .6 && r.t < 4.5) label(c, '적군이 몰려옵니다!', W / 2, HH * .3 + 34, 30, '#fff', 'rgba(140,16,8,.95)');
+  if (B.come !== undefined && B.on) label(c, `${B.name} 등장!`, W / 2, HH * .42, Math.min(56, HH * .07), '#fff', '#4a0805');
+  if (r.t < 7 && r.level <= 4) { label(c, '마우스로 대포를 옮겨 갈래 길 중 하나로 쏘세요', W / 2, HH * .93 - 24, 19, '#fff'); label(c, '양옆 무기고에 병사를 쏘아 숫자를 채우면 대포가 새 무기로 바뀝니다. 적이 대포에 닿으면 끝나요', W / 2, HH * .93 + 2, 15, '#ffd9cf'); }
 }
 // 보스 침공 예고 띠와 막는 동안의 안내
 function invasionHud(c, r) {
@@ -81,8 +92,8 @@ let last = performance.now();
 function update(dt) {
   if (demo) { demo.tx = Math.sin(demo.t * .45) * demo.XW; demo.step(dt); if (demo.over || demo.t > 45) demo = new Run(S.open); }
   if (!run || paused) return;
-  if (!run.over) { const k = (keys.ArrowRight || keys.d || keys['ㅇ'] ? 1 : 0) - (keys.ArrowLeft || keys.a || keys['ㅁ'] ? 1 : 0); if (k) run.tx = clamp(run.x + k * 1.6, -(run.AX || 4), run.AX || 4); run.pace = PACE[S.pace]; const I = run.boss && run.boss.inv; run.step(dt * run.pace * (I && I.ph === 'warn' ? .75 : 1)); if (run.over) ended = 1.1; }
+  if (!run.over) { const k = (keys.ArrowRight || keys.d || keys['ㅇ'] ? 1 : 0) - (keys.ArrowLeft || keys.a || keys['ㅁ'] ? 1 : 0); if (k) run.tx = clamp(run.x + k * 1.6, -(run.AX || 4), run.AX || 4); run.pace = PACE[S.pace]; const I = run.boss && run.boss.inv; const d = dt * run.pace * (I && I.ph === 'warn' ? .75 : 1) * (run.zombie ? 1.3 : 1); for (let i = 0; i < S.spd && !run.over; i++) run.step(d); if (run.over) ended = 1.1; }
   else if (ended > 0) { run.t += dt; run.ult = run.air = null; run.tick(dt * .6); if ((ended -= dt) <= 0) finish(); }
 }
 function frame(t) { update(Math.min(.04, (t - last) / 1000)); last = t; const r = run || demo; if (r && r.zombie) drawZ(cx, r, W, HH); else if (r) drawRun(cx, r, W, HH); if (run) hud(cx); requestAnimationFrame(frame); }
-resize(); home(); save(); requestAnimationFrame(frame);
+resize(); spd(0); home(); save(); requestAnimationFrame(frame);
